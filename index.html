@@ -1,10 +1,23 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Under Construction — pixel.com.bd</title>
+  <title>Pixel | Mymensingh</title>
+  <meta name="description" content="Pixel in Mymensingh. Committed to provide the best: today, tomorrow and always!" />
   <style>
+    :root {
+      --maroon: #7b1726;
+      --maroon-dark: #580e1a;
+      --yellow: #f5a600;
+      --yellow-hover: #ffba24;
+      --white: #ffffff;
+      --light-bg: #faf7f7;
+      --text-dark: #1f1a1b;
+      --text-muted: #5c5052;
+      --border: #eadedf;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -12,203 +25,297 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      min-height: 100vh;
-      background: #18181b;
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      background: var(--light-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
     }
 
-    .browser-window {
-      width: 100%;
-      max-width: 960px;
-      background: #27272a;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid #3f3f46;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    /* Header / Navbar */
+    header {
+      background: var(--maroon);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--yellow);
     }
 
-    .browser-top {
-      background: #facc15;
-      color: #18181b;
-      padding: 12px 18px;
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 16px;
     }
 
-    .dots {
+    .brand {
       display: flex;
-      gap: 7px;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--white);
     }
 
-    .dots span {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: rgba(24, 24, 27, 0.28);
-      display: inline-block;
+    .brand-badge {
+      background: var(--yellow);
+      color: var(--maroon-dark);
+      font-weight: 900;
+      font-size: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.5px;
     }
 
-    .domain-pill {
-      font-size: 13px;
-      font-weight: 700;
+    .brand-text strong {
+      display: block;
+      font-size: 19px;
+      line-height: 1.15;
       letter-spacing: 0.4px;
     }
 
-    .status-pill {
-      font-size: 11px;
-      font-weight: 800;
-      background: #18181b;
-      color: #facc15;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .content {
-      padding: 44px 32px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+    .nav-links {
+      display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 20px;
     }
 
-    .tag {
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--yellow);
+    }
+
+    .nav-cta {
+      background: var(--yellow);
+      color: var(--maroon-dark) !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 800 !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 100%);
+      color: var(--white);
+      padding: 72px 20px 64px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
       display: inline-block;
-      background: rgba(250, 204, 21, 0.14);
-      color: #facc15;
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      padding: 6px 12px;
+      background: rgba(245, 166, 0, 0.16);
+      color: var(--yellow);
+      border: 1px solid rgba(245, 166, 0, 0.5);
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      margin-bottom: 16px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
     }
 
-    h1 {
-      font-size: clamp(30px, 4.5vw, 46px);
-      line-height: 1.12;
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
       font-weight: 900;
-      color: #ffffff;
+      line-height: 1.15;
       margin-bottom: 16px;
     }
 
-    h1 span {
-      color: #facc15;
+    .hero h1 span {
+      color: var(--yellow);
     }
 
-    p {
-      color: #d4d4d8;
-      font-size: 15.5px;
-      line-height: 1.7;
-      margin-bottom: 24px;
+    .hero p {
+      font-size: clamp(15px, 2.2vw, 18px);
+      color: #f3e4e6;
+      max-width: 640px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
     }
 
     .btn {
-      display: inline-block;
-      background: #facc15;
-      color: #18181b;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 14px;
-      padding: 12px 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
       border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .btn:hover {
-      background: #fde047;
       transform: translateY(-2px);
     }
 
-    .visual-box {
-      background: #1f1f23;
-      border: 1px solid #3f3f46;
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--maroon-dark);
+    }
+
+    .btn-yellow:hover {
+      background: var(--yellow-hover);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-maroon {
+      background: var(--maroon);
+      color: var(--white);
+    }
+
+    .btn-maroon:hover {
+      background: var(--maroon-dark);
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-head .eyebrow {
+      color: var(--maroon);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.6vw, 34px);
+      font-weight: 900;
+      color: var(--text-dark);
+    }
+
+    /* Services Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--maroon);
       border-radius: 14px;
-      padding: 24px;
-      display: flex;
+      padding: 26px 22px;
+      box-shadow: 0 8px 24px rgba(123, 23, 38, 0.05);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      background: #fdf2d6;
+      color: var(--maroon);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--maroon-dark);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
       align-items: center;
-      justify-content: center;
+      box-shadow: 0 12px 32px rgba(123, 23, 38, 0.06);
     }
 
-    .visual-box svg {
-      width: 100%;
-      max-width: 260px;
-      height: auto;
+    .contact-info h3 {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--maroon);
+      margin-bottom: 10px;
     }
 
-    /* মোবাইল ও ট্যাবলেটের জন্য রেসপন্সিভ নিয়ম */
-    @media (max-width: 768px) {
-      .content {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 32px 20px;
-        gap: 24px;
-      }
-
-      .visual-box {
-        order: -1;
-        padding: 20px;
-      }
-
-      .visual-box svg {
-        max-width: 210px;
-      }
+    .contact-info p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 20px;
     }
-  </style>
-</head>
-<body>
-  <main class="browser-window">
-    <header class="browser-top">
-      <div class="dots" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <div class="domain-pill">pixel.com.bd</div>
-      <div class="status-pill">Under Construction</div>
-    </header>
 
-    <section class="content">
-      <div>
-        <div class="tag">CONSTRUCTION IN PROGRESS</div>
-        <h1>WEBSITE <span>UNDER</span><br />CONSTRUCTION</h1>
-        <p>
-          আমাদের নতুন ওয়েবসাইটটি সাজানোর কাজ চলছে। খুব শীঘ্রই নতুন রূপে ও আরও দারুণ অভিজ্ঞতা নিয়ে ফিরে আসছি।
-        </p>
-        <a class="btn" href="mailto:hello@pixel.com.bd">CONTACT US</a>
-      </div>
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-size: 14.5px;
+    }
 
-      <div class="visual-box">
-        <svg viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Under construction illustration">
-          <!-- ওয়ার্নিং সাইন -->
-          <polygon points="120,22 162,96 78,96" fill="#facc15" stroke="#18181b" stroke-width="5" stroke-linejoin="round"/>
-          <rect x="117" y="48" width="6" height="24" rx="3" fill="#18181b"/>
-          <circle cx="120" cy="82" r="4" fill="#18181b"/>
+    .info-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
 
-          <!-- ট্রাফিক কোণ -->
-          <polygon points="56,120 76,172 36,172" fill="#f97316" stroke="#18181b" stroke-width="4" stroke-linejoin="round"/>
-          <line x1="45" y1="152" x2="67" y2="152" stroke="#ffffff" stroke-width="4"/>
-          <rect x="28" y="172" width="56" height="7" rx="3.5" fill="#facc15" stroke="#18181b" stroke-width="3.5"/>
+    .info-list strong {
+      color: var(--maroon-dark);
+      min-width: 72px;
+    }
 
-          <!-- ব্যারিয়ার / কাজ চলছে -->
-          <rect x="104" y="126" width="96" height="24" rx="5" fill="#facc15" stroke="#18181b" stroke-width="4"/>
-          <line x1="124" y1="126" x2="112" y2="150" stroke="#18181b" stroke-width="5"/>
-          <line x1="148" y1="126" x2="136" y2="150" stroke="#18181b" stroke-width="5"/>
-          <line x1="172" y1="126" x2="160" y2="150" stroke="#18181b" stroke-width="5"/>
-          <line x1="192" y1="126" x2="180" y2="150" stroke="#18181b" stroke-width="5"/>
-          <line x1="122" y1="150" x2="122" y2="179" stroke="#d4d4d8" stroke-width="5" stroke-linecap="round"/>
-          <line x1="182" y1="150" x2="182" y2="179" stroke="#d4d4d8" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </section>
-  </main>
-</body>
-</html>
+    
