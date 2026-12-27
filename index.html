@@ -1,49 +1,214 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Under Construction</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Under Construction — pixel.com.bd</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
       min-height: 100vh;
+      background: #18181b;
+      color: #f8fafc;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0f172a;
-      color: #f8fafc;
-      text-align: center;
       padding: 20px;
     }
-    .card {
-      max-width: 500px;
-      padding: 40px 28px;
-      background: #1e293b;
+
+    .browser-window {
+      width: 100%;
+      max-width: 960px;
+      background: #27272a;
       border-radius: 16px;
-      border: 1px solid #334155;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      border: 1px solid #3f3f46;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
     }
-    .badge {
+
+    .browser-top {
+      background: #facc15;
+      color: #18181b;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(24, 24, 27, 0.28);
       display: inline-block;
-      padding: 6px 14px;
-      background: #f59e0b;
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 13px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-      letter-spacing: 0.5px;
     }
-    h1 { font-size: 28px; margin-bottom: 12px; }
-    p { color: #cbd5e1; line-height: 1.6; font-size: 15px; }
+
+    .domain-pill {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 800;
+      background: #18181b;
+      color: #facc15;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .content {
+      padding: 44px 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.14);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.5vw, 46px);
+      line-height: 1.12;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      color: #facc15;
+    }
+
+    p {
+      color: #d4d4d8;
+      font-size: 15.5px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #facc15;
+      color: #18181b;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #fde047;
+      transform: translateY(-2px);
+    }
+
+    .visual-box {
+      background: #1f1f23;
+      border: 1px solid #3f3f46;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-box svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+    }
+
+    /* মোবাইল ও ট্যাবলেটের জন্য রেসপন্সিভ নিয়ম */
+    @media (max-width: 768px) {
+      .content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 32px 20px;
+        gap: 24px;
+      }
+
+      .visual-box {
+        order: -1;
+        padding: 20px;
+      }
+
+      .visual-box svg {
+        max-width: 210px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">UNDER CONSTRUCTION</div>
-    <h1>ওয়েবসাইটটি নির্মাণের কাজ চলছে</h1>
-    <p>আমরা নতুন ওয়েবসাইটটি সাজাচ্ছি। খুব শীঘ্রই নতুন রূপে ফিরে আসছি—সাথে থাকার জন্য ধন্যবাদ!</p>
-  </div>
+  <main class="browser-window">
+    <header class="browser-top">
+      <div class="dots" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="domain-pill">pixel.com.bd</div>
+      <div class="status-pill">Under Construction</div>
+    </header>
+
+    <section class="content">
+      <div>
+        <div class="tag">CONSTRUCTION IN PROGRESS</div>
+        <h1>WEBSITE <span>UNDER</span><br />CONSTRUCTION</h1>
+        <p>
+          আমাদের নতুন ওয়েবসাইটটি সাজানোর কাজ চলছে। খুব শীঘ্রই নতুন রূপে ও আরও দারুণ অভিজ্ঞতা নিয়ে ফিরে আসছি।
+        </p>
+        <a class="btn" href="mailto:hello@pixel.com.bd">CONTACT US</a>
+      </div>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Under construction illustration">
+          <!-- ওয়ার্নিং সাইন -->
+          <polygon points="120,22 162,96 78,96" fill="#facc15" stroke="#18181b" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="117" y="48" width="6" height="24" rx="3" fill="#18181b"/>
+          <circle cx="120" cy="82" r="4" fill="#18181b"/>
+
+          <!-- ট্রাফিক কোণ -->
+          <polygon points="56,120 76,172 36,172" fill="#f97316" stroke="#18181b" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="45" y1="152" x2="67" y2="152" stroke="#ffffff" stroke-width="4"/>
+          <rect x="28" y="172" width="56" height="7" rx="3.5" fill="#facc15" stroke="#18181b" stroke-width="3.5"/>
+
+          <!-- ব্যারিয়ার / কাজ চলছে -->
+          <rect x="104" y="126" width="96" height="24" rx="5" fill="#facc15" stroke="#18181b" stroke-width="4"/>
+          <line x1="124" y1="126" x2="112" y2="150" stroke="#18181b" stroke-width="5"/>
+          <line x1="148" y1="126" x2="136" y2="150" stroke="#18181b" stroke-width="5"/>
+          <line x1="172" y1="126" x2="160" y2="150" stroke="#18181b" stroke-width="5"/>
+          <line x1="192" y1="126" x2="180" y2="150" stroke="#18181b" stroke-width="5"/>
+          <line x1="122" y1="150" x2="122" y2="179" stroke="#d4d4d8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="182" y1="150" x2="182" y2="179" stroke="#d4d4d8" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
