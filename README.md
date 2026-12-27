@@ -9,3 +9,6 @@ This repository tracks my ongoing study notes, practice exercises, and small lea
 
 ## Notes
 - Started this learning log in December 2026 to keep a consistent study habit.
+
+## Recent Update
+- Reviewed notes and updated study checklist.
