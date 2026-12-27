@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pixel | Printing service</title>
+  <title>Pixel – Printing service</title>
   <meta name="description" content="Pixel in Mymensingh. Committed to provide the best: today, tomorrow and always!" />
   <style>
     :root {
@@ -35,7 +35,6 @@
       line-height: 1.6;
     }
 
-    /* Header / Navbar */
     header {
       background: var(--maroon);
       color: var(--white);
@@ -73,13 +72,10 @@
       border-radius: 8px;
       display: grid;
       place-items: center;
-      letter-spacing: -0.5px;
     }
 
     .brand-text strong {
-      display: block;
       font-size: 19px;
-      line-height: 1.15;
       letter-spacing: 0.4px;
     }
 
@@ -94,7 +90,6 @@
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
-      transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
@@ -109,7 +104,6 @@
       font-weight: 800 !important;
     }
 
-    /* Hero Section */
     .hero {
       background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 100%);
       color: var(--white);
@@ -206,7 +200,6 @@
       background: var(--maroon-dark);
     }
 
-    /* Sections */
     .section {
       max-width: 1100px;
       margin: 0 auto;
@@ -233,7 +226,6 @@
       color: var(--text-dark);
     }
 
-    /* Services Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -257,7 +249,7 @@
       border-radius: 10px;
       display: grid;
       place-items: center;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 900;
       margin-bottom: 14px;
     }
@@ -274,7 +266,6 @@
       color: var(--text-muted);
     }
 
-    /* Contact Section */
     .contact-box {
       background: var(--white);
       border: 1px solid var(--border);
@@ -318,4 +309,135 @@
       min-width: 72px;
     }
 
-    
+    .contact-buttons {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-buttons .btn {
+      width: 100%;
+    }
+
+    footer {
+      background: var(--maroon-dark);
+      color: #f3e4e6;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 13.5px;
+      border-top: 3px solid var(--yellow);
+    }
+
+    footer a {
+      color: var(--yellow);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 52px 18px 48px;
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+        padding: 26px 20px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a class="brand" href="#">
+        <div class="brand-badge">P</div>
+        <div class="brand-text">
+          <strong>Pixel</strong>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="tel:+8801711139289">Call Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Mymensingh's Trusted Print Partner</div>
+      <h1>Quality Printing for Your <span>Brand &amp; Business</span></h1>
+      <p>
+        Committed to provide the best: today, tomorrow and always! From sharp business cards to complete print media solutions, Pixel brings your ideas to life.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-yellow" href="tel:+8801711139289">Call +880 1711-139289</a>
+        <a class="btn btn-outline" href="https://wa.me/8801711139289" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="btn btn-outline" href="mailto:info@pixel.com.bd">Email Us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="section-head">
+      <div class="eyebrow">What We Do</div>
+      <h2>Our Printing Services</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">01</div>
+        <h3>Business Cards</h3>
+        <p>Custom-designed and crisply printed business cards tailored to represent your professional identity.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">02</div>
+        <h3>Banners &amp; Posters</h3>
+        <p>High-resolution indoor and outdoor banners, festoons, and promotional posters with vibrant colors.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">03</div>
+        <h3>Flyers &amp; Brochures</h3>
+        <p>Clean, eye-catching marketing materials for events, campaigns, shops, and corporate needs.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">04</div>
+        <h3>Custom Print Media</h3>
+        <p>Memo pads, envelopes, stickers, ID cards, and everyday office printing done with precision.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" style="padding-top: 10px;">
+    <div class="contact-box">
+      <div class="contact-info">
+        <h3>Get in Touch with Pixel</h3>
+        <p>Have a design ready or need a custom quote? Reach out directly via phone, WhatsApp, or email.</p>
+        <ul class="info-list">
+          <li><strong>Address:</strong> <span>13, GKMC Saha Rd (Choto Bazar), Mymensingh, Bangladesh, 2200</span></li>
+          <li><strong>Phone:</strong> <span>+880 1711-139289 / 01511-139289</span></li>
+          <li><strong>Email:</strong> <span>info@pixel.com.bd</span></li>
+          <li><strong>Hours:</strong> <span>Always Open</span></li>
+        </ul>
+      </div>
+      <div class="contact-buttons">
+        <a class="btn btn-maroon" href="tel:+8801711139289">Call Now (+880 1711-139289)</a>
+        <a class="btn btn-yellow" href="https://wa.me/8801711139289" target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a class="btn btn-maroon" href="mailto:info@pixel.com.bd" style="background: #2c2425;">Send an Email</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 <strong>Pixel</strong> &bull; <a href="https://pixel.com.bd">pixel.com.bd</a> &bull; Mymensingh, Bangladesh</p>
+  </footer>
+
+</body>
+</html>
