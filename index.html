@@ -3,27 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pixel — Print &amp; Design Studio, Mymensingh</title>
-  <meta name="description" content="Pixel in Mymensingh. Graphic design and printing press studio committed to quality today, tomorrow and always." />
+  <title>Rana Ahmed — Pixel | Print &amp; Design Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-body: #f7f5f0;
-      --ink: #171615;
-      --ink-soft: #66615c;
-      --surface: #ffffff;
-      --pill-dark: #141414;
-      --blue: #2563eb;
-      --blue-bubble: #2b6df6;
-      --tape: rgba(247, 217, 114, 0.85);
-      --note-yellow: #fde47f;
-      --note-pink: #f8b4d0;
+      --bg-paper: #faf9f5;
+      --grid-line: rgba(180, 176, 166, 0.22);
+      --ink: #161615;
+      --ink-muted: #78756f;
+      --ink-body: #4c4a46;
+      --card-white: #ffffff;
+      --blue-script: #2563eb;
+      --chat-blue: #2568f2;
+      --tape-yellow: rgba(247, 214, 104, 0.86);
+      --tape-white: rgba(255, 255, 255, 0.72);
+      --note-yellow: #fde173;
       --note-blue: #b8dcff;
+      --note-pink: #f8b4d0;
       --note-green: #b9f0c8;
-      --shadow-card: 0 10px 28px rgba(20, 18, 16, 0.07);
-      --shadow-float: 0 14px 34px rgba(20, 18, 16, 0.14);
+      --shadow-soft: 0 10px 24px rgba(22, 22, 21, 0.065);
+      --shadow-card: 0 12px 28px rgba(22, 22, 21, 0.085);
+      --shadow-dark: 0 16px 34px rgba(15, 15, 17, 0.22);
+      --shadow-float: 0 14px 32px rgba(22, 22, 21, 0.14);
     }
 
     * {
@@ -37,123 +40,88 @@
     }
 
     body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink);
-      background-color: var(--bg-body);
-      line-height: 1.55;
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      line-height: 1.5;
       overflow-x: hidden;
-      padding-bottom: 96px;
+      padding-bottom: 104px;
     }
 
-    .script-accent {
+    .page-shell {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* 1. Top space preserved without top bar buttons */
+    .top-spacer {
+      height: 76px;
+      width: 100%;
+    }
+
+    .script-label {
       font-family: "Caveat", cursive;
-      color: var(--blue);
+      color: var(--blue-script);
+      font-size: 23px;
       font-weight: 700;
-      font-size: clamp(22px, 2.5vw, 28px);
+      line-height: 1.1;
+      text-align: center;
       display: block;
       margin-bottom: 4px;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Top Bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      padding: 18px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: linear-gradient(to bottom, rgba(247, 245, 240, 0.94), rgba(247, 245, 240, 0.7));
-      backdrop-filter: blur(6px);
-    }
-
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid rgba(23, 22, 21, 0.09);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    }
-
-    .badge-pill img.top-logo {
-      height: 22px;
-      width: auto;
-      display: block;
-    }
-
-    .cta-dark {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--pill-dark);
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .cta-dark:hover {
-      transform: translateY(-2px);
-      background: #252525;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 28px 24px 64px;
+    .section-heading {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
       text-align: center;
-      position: relative;
+      color: var(--ink);
+      margin-bottom: 26px;
+    }
+
+    /* 2. Founder Pill & Hero */
+    .hero {
+      text-align: center;
+      padding-top: 4px;
     }
 
     .founder-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid rgba(23, 22, 21, 0.07);
-      padding: 6px 18px 6px 7px;
+      gap: 9px;
+      background: var(--card-white);
+      border: 1px solid rgba(22, 22, 21, 0.06);
+      padding: 5px 15px 5px 6px;
       border-radius: 999px;
-      margin-bottom: 24px;
-      box-shadow: 0 6px 20px rgba(20, 18, 16, 0.06);
-      font-size: 13.5px;
-      line-height: 1;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 22px;
+      font-size: 13px;
+      line-height: 1.1;
     }
 
-    .founder-avatar-wrap {
+    .avatar-box {
       position: relative;
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       flex-shrink: 0;
     }
 
-    .founder-avatar-wrap img {
-      width: 30px;
-      height: 30px;
+    .avatar-box img {
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       object-fit: cover;
       object-position: top center;
       display: block;
-      background: #7b1726;
     }
 
-    .online-dot {
+    .status-dot {
       position: absolute;
       right: -1px;
       bottom: -1px;
@@ -170,1137 +138,1437 @@
     }
 
     .founder-star {
-      color: #8a8580;
+      color: #8b8780;
       font-size: 11px;
     }
 
     .founder-role {
       font-weight: 500;
-      color: #7c7772;
+      color: var(--ink-muted);
     }
 
-    .hero h1 {
-      font-size: clamp(38px, 6.2vw, 68px);
+    .hero-title {
+      font-size: 46px;
       font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
-      max-width: 780px;
-      margin: 0 auto 18px;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 18px;
     }
 
-    .hero h1 .blue-italic {
-      color: var(--blue);
-      font-style: italic;
-      font-weight: 800;
-    }
-
-    .hero-sub {
-      color: var(--ink-soft);
-      font-size: clamp(14px, 1.6vw, 16px);
-      max-width: 460px;
-      margin: 0 auto 44px;
-    }
-
-    /* Hero Board Stage */
-    .hero-board {
-      position: relative;
-      max-width: 1080px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 20px;
-    }
-
-    .sticky-note {
-      position: relative;
-      padding: 14px 18px;
+    .hero-title .marker-blue {
       font-family: "Caveat", cursive;
-      font-size: 22px;
+      color: var(--blue-script);
+      font-size: 56px;
       font-weight: 700;
-      line-height: 1.15;
-      color: #1c1b1a;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-      border-radius: 2px;
+      font-style: italic;
+      letter-spacing: -0.01em;
+      display: inline-block;
+      line-height: 0.96;
     }
 
-    .sticky-note::before {
-      content: "";
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 46px;
-      height: 14px;
-      background: var(--tape);
-      border-radius: 1px;
+    .hero-subtitle {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.52;
+      max-width: 350px;
+      margin: 0 auto 28px;
     }
 
-    .note-yellow { background: var(--note-yellow); transform: rotate(-6deg); }
-    .note-pink { background: var(--note-pink); transform: rotate(5deg); }
-    .note-green { background: var(--note-green); transform: rotate(-4deg); }
-    .note-blue { background: var(--note-blue); transform: rotate(-3deg); }
-
-    .cursor-badge {
-      display: inline-flex;
+    /* 3. Working Hours & Client Messages Cards */
+    .board-stack {
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #fff;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+      gap: 22px;
+      margin-bottom: 22px;
     }
 
-    .cursor-purple { background: #6d4aff; }
-    .cursor-green { background: #16a34a; }
-
-    .board-card {
-      background: var(--surface);
-      border: 1px solid rgba(23, 22, 21, 0.07);
-      border-radius: 16px;
-      padding: 20px;
+    .taped-white-card {
+      position: relative;
+      width: 100%;
+      max-width: 312px;
+      background: var(--card-white);
+      border-radius: 22px;
+      border: 1px solid rgba(22, 22, 21, 0.05);
       box-shadow: var(--shadow-card);
-      text-align: left;
+      z-index: 2;
+    }
+
+    .top-center-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 58px;
+      height: 16px;
+      background: var(--tape-yellow);
+      box-shadow: 0 2px 5px rgba(22, 22, 21, 0.07);
+      z-index: 4;
+      pointer-events: none;
     }
 
     .hours-card {
-      width: 230px;
-      transform: rotate(-2deg);
+      padding: 20px 22px 22px;
+      transform: rotate(-1.5deg);
     }
 
-    .hours-card h3 {
-      font-size: 12px;
-      color: var(--ink-soft);
-      font-weight: 600;
+    .hours-heading {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
       margin-bottom: 14px;
+      text-align: left;
     }
 
-    .hour-row {
+    .hour-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .hour-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .hour-slot {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .hour-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .switch-ui {
+      width: 44px;
+      height: 25px;
+      border-radius: 999px;
+      background: #16a34a;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .switch-ui::after {
+      content: "";
+      position: absolute;
+      top: 2.5px;
+      right: 2.5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16);
+    }
+
+    .switch-ui.is-off {
+      background: #e4e4e7;
+    }
+
+    .switch-ui.is-off::after {
+      right: auto;
+      left: 2.5px;
+    }
+
+    .client-msg-card {
+      padding: 18px 20px 20px;
+      transform: rotate(1deg);
+      text-align: left;
+    }
+
+    .client-msg-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
     }
 
-    .hour-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .hour-time {
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .hour-desc {
-      font-size: 11px;
-      color: var(--ink-soft);
-    }
-
-    .toggle-pill {
-      width: 34px;
-      height: 18px;
-      border-radius: 999px;
-      background: #22c55e;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .toggle-pill::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #fff;
-    }
-
-    .toggle-pill.off {
-      background: #e5e7eb;
-    }
-
-    .toggle-pill.off::after {
-      right: auto;
-      left: 2px;
-    }
-
-    .msg-card {
-      width: 265px;
-      transform: rotate(1.5deg);
-    }
-
-    .msg-top {
-      display: flex;
-      justify-content: space-between;
+    .client-msg-brand {
+      display: inline-flex;
       align-items: center;
-      font-size: 11px;
-      color: var(--ink-soft);
-      margin-bottom: 10px;
-    }
-
-    .msg-badge {
-      background: #dcfce7;
-      color: #15803d;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-
-    .msg-card h4 {
+      gap: 7px;
       font-size: 13px;
+      font-weight: 600;
+      color: #6b6862;
+    }
+
+    .msg-icon-square {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: #22c55e;
+      color: #ffffff;
+      font-size: 11px;
       font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .client-msg-time {
+      font-size: 12px;
+      color: #a19d96;
+    }
+
+    .client-sender {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
       margin-bottom: 6px;
     }
 
-    .msg-card p {
-      font-size: 12px;
-      color: var(--ink-soft);
-      line-height: 1.45;
+    .client-quote {
+      font-size: 13.5px;
+      color: var(--ink-body);
+      line-height: 1.5;
     }
 
-    .loop-card {
-      width: 290px;
-      background: #141416;
+    /* 4. Project Loop 2.0 Dark Card & 3 Pill Cards */
+    .loop-dark-card {
+      width: 100%;
+      background: #18181a;
       color: #ffffff;
-      border-radius: 18px;
-      padding: 20px;
-      transform: rotate(-1.5deg);
-    }
-
-    .loop-card .muted {
-      font-size: 11px;
-      color: #a1a1aa;
-    }
-
-    .loop-card h4 {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 4px 0 18px;
-    }
-
-    .loop-steps {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      border-radius: 26px;
+      padding: 24px 22px 22px;
+      box-shadow: var(--shadow-dark);
+      text-align: left;
+      margin-bottom: 18px;
       position: relative;
-      margin-bottom: 16px;
-      font-size: 10.5px;
-      color: #d4d4d8;
+      z-index: 2;
     }
 
-    .loop-steps::before {
+    .loop-kicker {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #9e9ea6;
+      margin-bottom: 4px;
+    }
+
+    .loop-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }
+
+    .loop-stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: start;
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .loop-stepper::before {
       content: "";
       position: absolute;
-      top: 9px;
-      left: 16px;
-      right: 16px;
-      height: 2px;
+      top: 12px;
+      left: 16.6%;
+      right: 16.6%;
+      height: 3px;
       background: #2e2e34;
-    }
-
-    .step-item {
-      position: relative;
       z-index: 1;
-      text-align: center;
     }
 
-    .step-dot {
-      width: 18px;
-      height: 18px;
+    .loop-step {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .loop-node {
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      margin: 0 auto 5px;
-      background: #27272a;
-      border: 2px solid #52525b;
-    }
-
-    .step-dot.done {
-      background: var(--blue);
-      border-color: var(--blue);
-    }
-
-    .loop-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: #a1a1aa;
-    }
-
-    .loop-pill {
-      background: var(--blue);
-      color: #fff;
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-
-    .mini-stack {
-      display: grid;
-      gap: 10px;
-      width: 190px;
-    }
-
-    .mini-pill {
-      background: var(--surface);
-      border: 1px solid rgba(23, 22, 21, 0.07);
-      border-radius: 12px;
-      padding: 10px 12px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .mini-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
       display: grid;
       place-items: center;
       font-size: 12px;
       font-weight: 700;
-      flex-shrink: 0;
     }
 
-    .mini-pill strong {
-      display: block;
+    .loop-node.done {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22);
+    }
+
+    .loop-node.pending {
+      background: #18181a;
+      border: 2px solid #52525b;
+      color: transparent;
+    }
+
+    .loop-step-label {
       font-size: 12px;
-      line-height: 1.2;
+      font-weight: 500;
+      color: #d4d4d8;
     }
 
-    .mini-pill span {
-      font-size: 10.5px;
-      color: var(--ink-soft);
+    .loop-step-label.pending-label {
+      color: #8e8e96;
     }
 
-    /* Section Headings */
-    .section-block {
-      padding: 72px 0;
+    .loop-bottom {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .section-title-wrap {
-      text-align: center;
-      margin-bottom: 44px;
-    }
-
-    .section-title-wrap h2 {
-      font-size: clamp(32px, 4.5vw, 48px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
+    .review-pill {
+      background: #242938;
+      color: #60a5fa;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
       line-height: 1.1;
     }
 
-    /* Selected Work */
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 34px;
+    .week-text {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #d4d4d8;
     }
 
-    .taped-card {
-      position: relative;
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 14px 14px 18px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid rgba(23, 22, 21, 0.06);
-      transition: transform 0.2s ease;
+    .capability-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 54px;
     }
 
-    .taped-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .taped-card:nth-child(odd) {
-      transform: rotate(-1.2deg);
-    }
-
-    .taped-card:nth-child(even) {
-      transform: rotate(1.2deg);
-    }
-
-    .taped-card:hover {
-      transform: rotate(0deg) translateY(-4px);
-    }
-
-    .taped-card::before,
-    .taped-card::after {
-      content: "";
-      position: absolute;
-      top: -10px;
-      width: 64px;
-      height: 20px;
-      background: var(--tape);
-      z-index: 3;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    }
-
-    .taped-card::before {
-      left: 24px;
-      transform: rotate(-16deg);
-    }
-
-    .taped-card::after {
-      right: 24px;
-      transform: rotate(16deg);
-    }
-
-    .work-thumb {
+    .capability-pill {
       width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 10px;
-      overflow: hidden;
+      max-width: 280px;
+      background: var(--card-white);
+      border: 1px solid rgba(22, 22, 21, 0.055);
+      border-radius: 26px;
+      padding: 13px 18px;
+      box-shadow: var(--shadow-soft);
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
-      margin-bottom: 14px;
-      position: relative;
-    }
-
-    .thumb-1 { background: linear-gradient(135deg, #2b1016, #7b1726); color: #fff; }
-    .thumb-2 { background: linear-gradient(135deg, #f5a600, #d97706); color: #171615; }
-    .thumb-3 { background: linear-gradient(135deg, #1e293b, #0f172a); color: #f8fafc; }
-    .thumb-4 { background: linear-gradient(135deg, #f3e8ff, #fde68a); color: #171615; }
-
-    .work-placeholder-mark {
-      text-align: center;
-    }
-
-    .work-placeholder-mark .big-word {
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .work-placeholder-mark .sub-tag {
-      font-size: 12px;
-      opacity: 0.85;
-      margin-top: 4px;
-    }
-
-    .work-meta {
-      display: flex;
-      align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      padding: 0 4px;
+      text-align: left;
     }
 
-    .work-meta h3 {
-      font-size: 17px;
-      font-weight: 800;
+    .capability-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .work-meta h3 span {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-soft);
-      margin-left: 6px;
+    .capability-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      flex-shrink: 0;
     }
 
-    .work-year {
+    .cap-purple { background: #f3e8ff; color: #7e22ce; }
+    .cap-green { background: #dcfce7; color: #16a34a; }
+    .cap-blue { background: #e0f2fe; color: #0284c7; }
+
+    .capability-title {
       font-size: 15px;
       font-weight: 700;
-      color: #a19c96;
-    }
-
-    /* About */
-    .about-layout {
-      display: grid;
-      grid-template-columns: 200px 1fr 240px;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .pinned-photo {
-      background: var(--surface);
-      padding: 10px 10px 14px;
-      border-radius: 6px;
-      box-shadow: var(--shadow-card);
-      transform: rotate(-3deg);
-      position: relative;
-      text-align: center;
-    }
-
-    .pinned-photo::before {
-      content: "";
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #dc2626;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
-      z-index: 2;
-    }
-
-    .pinned-photo .photo-frame {
-      position: relative;
-      height: 185px;
-      border-radius: 4px;
-      overflow: hidden;
-      background: #2b2623;
-    }
-
-    .pinned-photo .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-
-    .pinned-photo .photo-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 14px 8px 6px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 600;
+      color: var(--ink);
       line-height: 1.2;
     }
 
-    .about-note {
-      background: var(--surface);
-      padding: 28px 30px;
-      border-radius: 6px;
-      box-shadow: var(--shadow-card);
-      position: relative;
-      transform: rotate(0.8deg);
-    }
-
-    .about-note::before {
-      content: "";
-      position: absolute;
-      top: -9px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 64px;
-      height: 18px;
-      background: var(--tape);
-    }
-
-    .about-note h3 {
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .about-note p {
-      color: var(--ink-soft);
-      font-size: 14.5px;
-      line-height: 1.65;
-    }
-
-    .facts-card {
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 8px 16px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid rgba(23, 22, 21, 0.06);
-    }
-
-    .fact-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 4px;
-      border-bottom: 1px solid rgba(23, 22, 21, 0.06);
+    .capability-sub {
       font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      margin-top: 2px;
     }
 
-    .fact-row:last-child {
-      border-bottom: none;
-    }
-
-    .fact-label {
-      color: var(--ink-soft);
-      font-weight: 500;
-    }
-
-    .fact-val {
+    .capability-dots {
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #c2beb7;
       font-weight: 700;
-      color: var(--ink);
     }
 
-    /* Services */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+    /* 5. Selected Work Taped Cards */
+    .selected-work-section {
+      padding-top: 8px;
+      margin-bottom: 58px;
     }
 
-    .service-note {
-      padding: 24px 20px 26px;
+    .work-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .work-taped-item {
+      position: relative;
+      background: var(--card-white);
+      padding: 12px 12px 15px;
       border-radius: 4px;
       box-shadow: var(--shadow-card);
+      z-index: 2;
+    }
+
+    .work-taped-item.tilt-left {
+      transform: rotate(-1.4deg);
+    }
+
+    .work-taped-item.tilt-right {
+      transform: rotate(1.4deg);
+    }
+
+    /* Corner tapes overlapping both card edge and background */
+    .corner-tape {
+      position: absolute;
+      width: 74px;
+      height: 22px;
+      background: var(--tape-yellow);
+      box-shadow: 0 2px 6px rgba(22, 22, 21, 0.08);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .corner-tape.tape-tl {
+      top: -8px;
+      left: -14px;
+      transform: rotate(-32deg);
+    }
+
+    .corner-tape.tape-tr {
+      top: -8px;
+      right: -14px;
+      transform: rotate(32deg);
+    }
+
+    .work-media-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      margin-bottom: 12px;
       position: relative;
-      min-height: 215px;
+      z-index: 2;
+    }
+
+    .work-visual {
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      padding: 18px;
     }
 
-    .service-note::before {
-      content: "";
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 54px;
-      height: 16px;
-      background: rgba(255, 255, 255, 0.65);
+    .visual-ridge {
+      background: linear-gradient(180deg, #e5e2dc 0%, #d5d0c7 58%, #9b9a96 100%);
+      color: #1c2421;
     }
 
-    .s-yellow { background: var(--note-yellow); transform: rotate(-1.5deg); }
-    .s-blue { background: var(--note-blue); transform: rotate(1.2deg); }
-    .s-pink { background: var(--note-pink); transform: rotate(-1deg); }
-    .s-green { background: var(--note-green); transform: rotate(1.5deg); }
-
-    .service-note h3 {
-      font-size: 18px;
+    .visual-ridge .ridge-word {
+      font-size: 46px;
       font-weight: 800;
-      margin-bottom: 8px;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
     }
 
-    .service-note p {
-      font-size: 13px;
-      color: #272523;
-      line-height: 1.5;
-    }
-
-    .service-price {
-      font-family: "Caveat", cursive;
-      font-size: 22px;
-      font-weight: 700;
-      margin-top: 16px;
-      color: #171615;
-    }
-
-    /* FAQ Chat */
-    .chat-wrap {
-      max-width: 680px;
-      margin: 0 auto;
+    .visual-ridge .ridge-items {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
     }
 
-    .bubble-row {
+    .ridge-jacket {
+      width: 48%;
+      height: 68px;
+      background: #1b2c27;
+      border-radius: 6px;
+    }
+
+    .ridge-shoe {
+      width: 44%;
+      height: 54px;
+      background: #1d4ed8;
+      border-radius: 14px 10px 6px 6px;
+      border-bottom: 8px solid #f5f5f4;
+    }
+
+    .visual-nomad {
+      background: repeating-linear-gradient(
+        90deg,
+        #8f0d1c 0px,
+        #8f0d1c 28px,
+        #c9182b 28px,
+        #c9182b 56px
+      );
+      justify-content: center;
+      align-items: center;
+    }
+
+    .nomad-bottles {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .nomad-bottle {
+      width: 58px;
+      height: 138px;
+      border-radius: 18px 18px 8px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .nomad-bottle.b1 { background: #dc2626; height: 128px; }
+    .nomad-bottle.b2 { background: #f43f5e; height: 144px; }
+    .nomad-bottle.b3 { background: #3f0d18; height: 128px; }
+
+    .nomad-label {
+      background: #f5f0e6;
+      color: #1c1917;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 10px 6px;
+      border-radius: 999px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .visual-fold {
+      background: linear-gradient(180deg, #5ea8e6 0%, #f6c39e 52%, #e8d8c8 100%);
+      justify-content: flex-end;
+      padding: 0;
+    }
+
+    .fold-arch-row {
+      background: #f2cbb0;
+      height: 62%;
+      width: 100%;
+      border-top-left-radius: 42px;
+      border-top-right-radius: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+    }
+
+    .visual-nova {
+      background: linear-gradient(135deg, #6b341e 0%, #a84923 65%, #7c2d12 100%);
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .nova-pouches {
       display: flex;
       align-items: flex-end;
       gap: 10px;
     }
 
-    .bubble-row.ask {
-      justify-content: flex-end;
+    .nova-pouch {
+      width: 66px;
+      height: 112px;
+      background: #c59b6d;
+      border-radius: 4px 4px 2px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
     }
 
-    .bubble-row.reply {
-      justify-content: flex-start;
+    .nova-pouch.tall {
+      width: 78px;
+      height: 132px;
     }
 
-    .bubble-q {
-      background: var(--blue-bubble);
-      color: #ffffff;
-      padding: 11px 16px;
-      border-radius: 16px 16px 4px 16px;
-      font-size: 13.5px;
-      font-weight: 600;
-      max-width: 78%;
-      box-shadow: 0 6px 16px rgba(43, 109, 246, 0.22);
-    }
-
-    .bubble-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #7b1726;
-      color: #f5a600;
+    .nova-blob {
+      width: 44px;
+      height: 54px;
+      background: #ea580c;
+      border-radius: 48% 52% 45% 55% / 52% 46% 54% 48%;
+      color: #1c1917;
       font-size: 11px;
       font-weight: 800;
       display: grid;
       place-items: center;
+    }
+
+    .work-meta-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 2px;
+    }
+
+    .work-title-line {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .work-title-line span {
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-left: 5px;
+    }
+
+    .work-year-tag {
+      font-size: 16px;
+      font-weight: 700;
+      color: #a8a49c;
+      line-height: 1;
       flex-shrink: 0;
     }
 
-    .bubble-a {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid rgba(23, 22, 21, 0.07);
-      padding: 13px 16px;
-      border-radius: 16px 16px 16px 4px;
-      font-size: 13.5px;
-      color: var(--ink-soft);
-      max-width: 78%;
+    /* 6 & 7. About Section */
+    .about-section {
+      margin-bottom: 58px;
+    }
+
+    .pinned-portrait-wrap {
+      position: relative;
+      width: 196px;
+      margin: 0 auto 24px;
+      z-index: 2;
+    }
+
+    /* 3D Red Push-Pin on top center of photo */
+    .red-pushpin {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(11deg);
+      width: 24px;
+      height: 28px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .red-pushpin .pin-head {
+      width: 18px;
+      height: 18px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #ff6b6b 0%, #dc2626 58%, #7f1d1d 100%);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.28);
+    }
+
+    .red-pushpin .pin-collar {
+      width: 8px;
+      height: 5px;
+      margin: -2px auto 0;
+      background: #991b1b;
+      border-radius: 2px;
+    }
+
+    .red-pushpin .pin-needle {
+      width: 2px;
+      height: 7px;
+      margin: 0 auto;
+      background: linear-gradient(to bottom, #cbd5e1, #475569);
+    }
+
+    .pinned-photo-card {
+      background: var(--card-white);
+      padding: 8px;
+      border-radius: 4px;
       box-shadow: var(--shadow-card);
+      transform: rotate(-2.5deg);
     }
 
-    /* Closing CTA & Footer */
-    .closing-cta {
-      text-align: center;
-      padding: 88px 24px 44px;
+    .pinned-photo-card img {
+      width: 100%;
+      height: 214px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 2px;
+      display: block;
     }
 
-    .closing-cta h2 {
-      font-size: clamp(34px, 5vw, 54px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
+    .about-bio-card {
+      position: relative;
+      background: var(--card-white);
+      padding: 26px 22px 24px;
+      border-radius: 4px;
+      box-shadow: var(--shadow-card);
+      transform: rotate(0.8deg);
       margin-bottom: 24px;
+      text-align: left;
+      z-index: 2;
     }
 
-    .email-pill {
+    .about-bio-card .top-center-tape {
+      background: var(--tape-yellow);
+      width: 62px;
+      height: 16px;
+      transform: translateX(-50%) rotate(-1deg);
+    }
+
+    .about-bio-card h3 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .about-bio-card p {
+      font-size: 14px;
+      color: var(--ink-body);
+      line-height: 1.56;
+    }
+
+    .facts-list-card {
+      background: var(--card-white);
+      border-radius: 20px;
+      border: 1px solid rgba(22, 22, 21, 0.05);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    .fact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      border-bottom: 1px solid rgba(22, 22, 21, 0.055);
+      font-size: 14px;
+    }
+
+    .fact-item:last-child {
+      border-bottom: none;
+    }
+
+    .fact-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .fact-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .fb-blue { background: #e0f2fe; color: #0284c7; }
+    .fb-green { background: #dcfce7; color: #16a34a; }
+    .fb-pink { background: #fce7f3; color: #db2777; }
+    .fb-stone { background: #f3f2ef; color: #57534e; }
+
+    .fact-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .fact-chevron {
+      color: #c7c3bc;
+      font-size: 14px;
+    }
+
+    /* 8. Services Sticky Notes */
+    .services-section {
+      margin-bottom: 58px;
+    }
+
+    .services-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sticky-service {
+      position: relative;
+      padding: 24px 20px 22px;
+      border-radius: 3px;
+      box-shadow: var(--shadow-card);
+      text-align: left;
+      z-index: 2;
+    }
+
+    .sticky-service .top-center-tape {
+      background: var(--tape-white);
+      width: 60px;
+      height: 15px;
+    }
+
+    .sticky-service.note-y { background: var(--note-yellow); transform: rotate(-1.2deg); }
+    .sticky-service.note-b { background: var(--note-blue); transform: rotate(1deg); }
+    .sticky-service.note-p { background: var(--note-pink); transform: rotate(-0.8deg); }
+    .sticky-service.note-g { background: var(--note-green); transform: rotate(1.1deg); }
+
+    .sticky-service h3 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .sticky-service p {
+      font-size: 13.5px;
+      color: #383633;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .sticky-service .note-rate {
+      font-family: "Caveat", cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    /* 9. Fair Questions Chat, Closing CTA & Footer */
+    .faq-section {
+      margin-bottom: 56px;
+    }
+
+    .chat-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chat-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 9px;
+    }
+
+    .chat-row.q-row {
+      justify-content: flex-end;
+    }
+
+    .chat-row.a-row {
+      justify-content: flex-start;
+    }
+
+    .q-bubble {
+      background: var(--chat-blue);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.42;
+      padding: 11px 16px;
+      border-radius: 18px 18px 4px 18px;
+      max-width: 78%;
+      box-shadow: 0 6px 16px rgba(37, 104, 242, 0.22);
+      text-align: left;
+    }
+
+    .a-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .a-bubble {
+      background: var(--card-white);
+      color: var(--ink-body);
+      font-size: 13.5px;
+      line-height: 1.52;
+      padding: 13px 15px;
+      border-radius: 18px 18px 18px 4px;
+      max-width: 78%;
+      border: 1px solid rgba(22, 22, 21, 0.05);
+      box-shadow: var(--shadow-soft);
+      text-align: left;
+    }
+
+    .closing-block {
+      text-align: center;
+      padding: 18px 0 32px;
+    }
+
+    .closing-headline {
+      font-family: "Caveat", cursive;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.04;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .closing-headline span {
+      color: var(--blue-script);
+      display: block;
+    }
+
+    .email-cta {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--pill-dark);
+      background: #161615;
       color: #ffffff;
       text-decoration: none;
-      padding: 13px 22px;
-      border-radius: 12px;
       font-size: 14px;
       font-weight: 600;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
-      transition: transform 0.15s ease;
+      padding: 13px 22px;
+      border-radius: 12px;
+      box-shadow: 0 10px 22px rgba(22, 22, 21, 0.18);
     }
 
-    .email-pill:hover {
-      transform: translateY(-2px);
-    }
-
-    footer {
+    .site-footer {
       text-align: center;
-      padding: 24px 24px 40px;
-      font-size: 12.5px;
-      color: var(--ink-soft);
+      font-size: 12px;
+      color: #9b9790;
+      padding-bottom: 16px;
     }
 
-    footer .footer-links {
-      margin-top: 8px;
+    .site-footer .copy-line {
+      margin-bottom: 8px;
+    }
+
+    .site-footer .footer-nav {
       display: flex;
       justify-content: center;
       gap: 14px;
       flex-wrap: wrap;
+      margin-bottom: 6px;
     }
 
-    footer .footer-links a {
-      color: var(--ink-soft);
+    .site-footer .footer-nav a {
+      color: #9b9790;
       text-decoration: none;
     }
 
+    .site-footer .powered-line {
+      font-size: 11.5px;
+      color: #aea9a2;
+    }
+
     /* Floating Bottom Dock */
-    .bottom-dock {
+    .floating-dock {
       position: fixed;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(23, 22, 21, 0.08);
-      padding: 7px 10px;
+      border: 1px solid rgba(22, 22, 21, 0.07);
       border-radius: 16px;
+      padding: 7px 10px;
       display: flex;
       align-items: center;
       gap: 8px;
       box-shadow: var(--shadow-float);
+      z-index: 40;
     }
 
-    .dock-btn {
+    .dock-icon {
       width: 34px;
       height: 34px;
       border-radius: 9px;
       display: grid;
       place-items: center;
+      color: #ffffff;
       text-decoration: none;
-      color: #fff;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
-      transition: transform 0.15s ease;
     }
 
-    .dock-btn:hover {
-      transform: translateY(-2px);
-    }
+    .di-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+    .di-wa { background: #22c55e; }
+    .di-tg { background: #3b82f6; }
+    .di-ct { background: #18181b; }
 
-    .dock-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
-    .dock-wa { background: #22c55e; }
-    .dock-tg { background: #3b82f6; }
-    .dock-ct { background: #18181b; }
-
-    @media (max-width: 900px) {
-      .work-grid {
-        grid-template-columns: 1fr;
+    /* Desktop / Tablet Enhancement (for tomorrow's screen recordings) */
+    @media (min-width: 768px) {
+      .page-shell {
+        max-width: 1020px;
+        padding: 0 28px;
       }
 
-      .about-layout {
-        grid-template-columns: 1fr;
+      .hero-title {
+        font-size: 62px;
       }
 
-      .services-grid {
+      .hero-title .marker-blue {
+        font-size: 74px;
+      }
+
+      .board-stack {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 24px;
+      }
+
+      .taped-white-card {
+        max-width: 310px;
+      }
+
+      .loop-dark-card {
+        max-width: 560px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .capability-stack {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .work-card-list {
+        display: grid;
         grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 560px) {
-      .services-grid {
-        grid-template-columns: 1fr;
+        gap: 34px;
       }
 
-      .bubble-q,
-      .bubble-a {
-        max-width: 88%;
+      .about-grid-desktop {
+        display: grid;
+        grid-template-columns: 210px 1fr 270px;
+        gap: 22px;
+        align-items: center;
+      }
+
+      .about-bio-card,
+      .facts-list-card {
+        margin-bottom: 0;
+      }
+
+      .services-stack {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
       }
     }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <a href="#" class="badge-pill">
-      <img src="logo.png" alt="Pixel Logo" class="top-logo" />
-      <span>Pixel &bull; 2026</span>
-    </a>
-    <a href="#contact" class="cta-dark">
-      <span>Order / Brief</span>
-      <span>&#8599;</span>
-    </a>
-  </header>
+  <div class="top-spacer" aria-hidden="true"></div>
 
-  <section class="hero">
-    <div class="founder-pill">
-      <div class="founder-avatar-wrap">
-        <img src="me.jpg" alt="Rana Ahmed" />
-        <span class="online-dot"></span>
-      </div>
-      <span class="founder-name">Rana Ahmed</span>
-      <span class="founder-star">&#10022;</span>
-      <span class="founder-role">Owner and CEO</span>
-    </div>
-
-    <h1>
-      We think in markers,<br />
-      <span class="blue-italic">ship in pixels.</span>
-    </h1>
-
-    <p class="hero-sub">
-      I craft crisp brand identities, packaging, and print media for people who care about detail. Committed to provide the best: today, tomorrow and always.
-    </p>
-
-    <div class="hero-board">
-      <div class="sticky-note note-yellow">strategy before pretty</div>
-      <div class="cursor-badge cursor-purple">&#9698; Designer</div>
-
-      <div class="board-card hours-card">
-        <h3>Working hours</h3>
-        <div class="hour-row">
-          <div>
-            <div class="hour-time">9:00</div>
-            <div class="hour-desc">design &amp; press prep</div>
-          </div>
-          <div class="toggle-pill"></div>
+  <div class="page-shell">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="founder-pill">
+        <div class="avatar-box">
+          <img src="me.jpg" alt="Rana Ahmed" />
+          <span class="status-dot"></span>
         </div>
-        <div class="hour-row">
-          <div>
-            <div class="hour-time">14:00</div>
-            <div class="hour-desc">proofs &amp; client calls</div>
-          </div>
-          <div class="toggle-pill"></div>
-        </div>
-        <div class="hour-row">
-          <div>
-            <div class="hour-time">23:00</div>
-            <div class="hour-desc">definitely not printing</div>
-          </div>
-          <div class="toggle-pill off"></div>
-        </div>
+        <span class="founder-name">Rana Ahmed</span>
+        <span class="founder-star">&#10022;</span>
+        <span class="founder-role">Owner and CEO</span>
       </div>
 
-      <div class="board-card msg-card">
-        <div class="msg-top">
-          <span class="msg-badge">Client Proof</span>
-          <span>now</span>
-        </div>
-        <h4>Choto Bazar Print Desk</h4>
-        <p>“Sharp colors, clean cuts, and fast turnaround on cards, banners, and custom print jobs in Mymensingh.”</p>
-      </div>
+      <h1 class="hero-title">
+        We think in<br />
+        markers,<br />
+        <span class="marker-blue">ship in pixels.</span>
+      </h1>
 
-      <div class="loop-card">
-        <div class="muted">Print Pipeline 2.0</div>
-        <h4>Every job stays on track</h4>
-        <div class="loop-steps">
-          <div class="step-item">
-            <div class="step-dot done"></div>
-            <div>Brief</div>
+      <p class="hero-subtitle">
+        I design brands, apps and websites for people who like things tidy. Eight years in, still excited by a good empty state.
+      </p>
+
+      <div class="board-stack">
+        <div class="taped-white-card hours-card">
+          <span class="top-center-tape"></span>
+          <div class="hours-heading">Working hours</div>
+
+          <div class="hour-item">
+            <div>
+              <div class="hour-slot">9:00</div>
+              <div class="hour-note">deep work, door closed</div>
+            </div>
+            <div class="switch-ui"></div>
           </div>
-          <div class="step-item">
-            <div class="step-dot done"></div>
-            <div>Design</div>
+
+          <div class="hour-item">
+            <div>
+              <div class="hour-slot">14:00</div>
+              <div class="hour-note">calls and reviews</div>
+            </div>
+            <div class="switch-ui"></div>
           </div>
-          <div class="step-item">
-            <div class="step-dot"></div>
-            <div>Press</div>
+
+          <div class="hour-item">
+            <div>
+              <div class="hour-slot">23:00</div>
+              <div class="hour-note">definitely not working</div>
+            </div>
+            <div class="switch-ui is-off"></div>
           </div>
         </div>
-        <div class="loop-footer">
-          <span class="loop-pill">Ready for Proof</span>
-          <span>Same-day options</span>
+
+        <div class="taped-white-card client-msg-card">
+          <span class="top-center-tape"></span>
+          <div class="client-msg-header">
+            <span class="client-msg-brand">
+              <span class="msg-icon-square">&#9993;</span>
+              <span>Client Messages</span>
+            </span>
+            <span class="client-msg-time">now</span>
+          </div>
+          <div class="client-sender">Tom, Founder at Loop</div>
+          <p class="client-quote">
+            “Mira redesigned our onboarding and churn dropped by a third. Hire her before we book everything.”
+          </p>
         </div>
       </div>
 
-      <div class="mini-stack">
-        <div class="mini-pill">
-          <div class="mini-dot" style="background:#ede9fe;color:#5b21b6;">&#10022;</div>
-          <div>
-            <strong>Brand &amp; Logo</strong>
-            <span>Vector &amp; identity</span>
+      <div class="loop-dark-card">
+        <div class="loop-kicker">Project Loop 2.0</div>
+        <div class="loop-title">The redesign is taking shape</div>
+
+        <div class="loop-stepper">
+          <div class="loop-step">
+            <div class="loop-node done">&#10003;</div>
+            <div class="loop-step-label">Explore</div>
+          </div>
+          <div class="loop-step">
+            <div class="loop-node done">&#10003;</div>
+            <div class="loop-step-label">Design</div>
+          </div>
+          <div class="loop-step">
+            <div class="loop-node pending"></div>
+            <div class="loop-step-label pending-label">Launch</div>
           </div>
         </div>
-        <div class="mini-pill">
-          <div class="mini-dot" style="background:#dcfce7;color:#15803d;">&#9635;</div>
-          <div>
-            <strong>Print Media</strong>
-            <span>Cards, flyers, boxes</span>
-          </div>
+
+        <div class="loop-bottom">
+          <span class="review-pill">Next review Friday</span>
+          <span class="week-text">Week 6 of 8</span>
         </div>
-        <div class="mini-pill">
-          <div class="mini-dot" style="background:#dbeafe;color:#1d4ed8;">&#9783;</div>
-          <div>
-            <strong>Large Format</strong>
-            <span>Banners &amp; signage</span>
-          </div>
-        </div>
-        <div class="sticky-note note-green" style="margin-top:4px;font-size:19px;">ship it sharp!</div>
       </div>
 
-      <div class="sticky-note note-pink">less, but better</div>
-      <div class="cursor-badge cursor-green">&#9698; Press</div>
-    </div>
-  </section>
+      <div class="capability-stack">
+        <div class="capability-pill">
+          <div class="capability-left">
+            <div class="capability-icon cap-purple">&#9790;</div>
+            <div class="capability-title">Product design</div>
+          </div>
+          <div class="capability-dots">&middot;&middot;&middot;</div>
+        </div>
 
-  <section class="section-block" id="work">
-    <div class="container">
-      <div class="section-title-wrap">
-        <span class="script-accent">taped up for the client review</span>
-        <h2>Selected work</h2>
-      </div>
-
-      <div class="work-grid">
-        <article class="taped-card">
-          <div class="work-thumb thumb-1">
-            <div class="work-placeholder-mark">
-              <div class="big-word">PIXEL PRESS</div>
-              <div class="sub-tag">Brand Identity &amp; Stationery Mockup</div>
+        <div class="capability-pill">
+          <div class="capability-left">
+            <div class="capability-icon cap-green">&#10024;</div>
+            <div>
+              <div class="capability-title">Brand identity</div>
+              <div class="capability-sub">and systems</div>
             </div>
           </div>
-          <div class="work-meta">
-            <h3>Pixel Identity <span>Sharp brand &amp; print system.</span></h3>
-            <span class="work-year">2026</span>
+          <div class="capability-dots">&middot;&middot;&middot;</div>
+        </div>
+
+        <div class="capability-pill">
+          <div class="capability-left">
+            <div class="capability-icon cap-blue">&#127760;</div>
+            <div>
+              <div class="capability-title">Websites</div>
+              <div class="capability-sub">Webflow, code</div>
+            </div>
+          </div>
+          <div class="capability-dots">&middot;&middot;&middot;</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section class="selected-work-section" id="work">
+      <span class="script-label">taped up for the client review</span>
+      <h2 class="section-heading">Selected work</h2>
+
+      <div class="work-card-list">
+        <article class="work-taped-item tilt-left">
+          <span class="corner-tape tape-tl"></span>
+          <span class="corner-tape tape-tr"></span>
+          <div class="work-media-box">
+            <div class="work-visual visual-ridge">
+              <div class="ridge-word">RIDGE</div>
+              <div class="ridge-items">
+                <div class="ridge-jacket"></div>
+                <div class="ridge-shoe"></div>
+              </div>
+            </div>
+          </div>
+          <div class="work-meta-row">
+            <div class="work-title-line">
+              Ridge <span>Made for the long way around.</span>
+            </div>
+            <div class="work-year-tag">2026</div>
           </div>
         </article>
 
-        <article class="taped-card">
-          <div class="work-thumb thumb-2">
-            <div class="work-placeholder-mark">
-              <div class="big-word">PACKAGING</div>
-              <div class="sub-tag">Custom Boxes, Labels &amp; Tags</div>
+        <article class="work-taped-item tilt-right">
+          <span class="corner-tape tape-tl"></span>
+          <span class="corner-tape tape-tr"></span>
+          <div class="work-media-box">
+            <div class="work-visual visual-nomad">
+              <div class="nomad-bottles">
+                <div class="nomad-bottle b1"><span class="nomad-label">NOMAD</span></div>
+                <div class="nomad-bottle b2"><span class="nomad-label">NOMAD</span></div>
+                <div class="nomad-bottle b3"><span class="nomad-label">NOMAD</span></div>
+              </div>
             </div>
           </div>
-          <div class="work-meta">
-            <h3>Packaging Suite <span>Built to stand out on shelves.</span></h3>
-            <span class="work-year">2026</span>
+          <div class="work-meta-row">
+            <div class="work-title-line">
+              Nomad <span>Fruit, in full volume.</span>
+            </div>
+            <div class="work-year-tag">2026</div>
           </div>
         </article>
 
-        <article class="taped-card">
-          <div class="work-thumb thumb-3">
-            <div class="work-placeholder-mark">
-              <div class="big-word">CARDS &amp; FLYERS</div>
-              <div class="sub-tag">High-Contrast Print Collateral</div>
+        <article class="work-taped-item tilt-left">
+          <span class="corner-tape tape-tl"></span>
+          <span class="corner-tape tape-tr"></span>
+          <div class="work-media-box">
+            <div class="work-visual visual-fold">
+              <div class="fold-arch-row">FOLD</div>
             </div>
           </div>
-          <div class="work-meta">
-            <h3>Print Essentials <span>Clean layout, crisp finish.</span></h3>
-            <span class="work-year">2026</span>
+          <div class="work-meta-row">
+            <div class="work-title-line">
+              Fold <span>Unfold your day.</span>
+            </div>
+            <div class="work-year-tag">2026</div>
           </div>
         </article>
 
-        <article class="taped-card">
-          <div class="work-thumb thumb-4">
-            <div class="work-placeholder-mark">
-              <div class="big-word">BANNERS</div>
-              <div class="sub-tag">Promotional &amp; Event Displays</div>
+        <article class="work-taped-item tilt-right">
+          <span class="corner-tape tape-tl"></span>
+          <span class="corner-tape tape-tr"></span>
+          <div class="work-media-box">
+            <div class="work-visual visual-nova">
+              <div class="nova-pouches">
+                <div class="nova-pouch"><span class="nova-blob">NOVA</span></div>
+                <div class="nova-pouch tall"><span class="nova-blob">NOVA</span></div>
+                <div class="nova-pouch"><span class="nova-blob">NOVA</span></div>
+              </div>
             </div>
           </div>
-          <div class="work-meta">
-            <h3>Campaign Displays <span>Bold visuals at any scale.</span></h3>
-            <span class="work-year">2026</span>
+          <div class="work-meta-row">
+            <div class="work-title-line">
+              Nova <span>Bright ritual. Real cacao.</span>
+            </div>
+            <div class="work-year-tag">2026</div>
           </div>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section-block" id="about">
-    <div class="container">
-      <div class="section-title-wrap">
-        <span class="script-accent">the designer behind the press</span>
-        <h2>About</h2>
-      </div>
+    <!-- About -->
+    <section class="about-section" id="about">
+      <span class="script-label">the human behind the board</span>
+      <h2 class="section-heading">About</h2>
 
-      <div class="about-layout">
-        <div class="pinned-photo">
-          <div class="photo-frame">
-            <img src="me.jpg" alt="Rana Ahmed" />
-            <div class="photo-caption">Mymensingh, BD</div>
+      <div class="about-grid-desktop">
+        <div class="pinned-portrait-wrap">
+          <div class="red-pushpin" aria-hidden="true">
+            <div class="pin-head"></div>
+            <div class="pin-collar"></div>
+            <div class="pin-needle"></div>
+          </div>
+          <div class="pinned-photo-card">
+            <img src="about-photo.jpg" alt="Rana Ahmed" />
           </div>
         </div>
 
-        <div class="about-note">
+        <div class="about-bio-card">
+          <span class="top-center-tape"></span>
           <h3>Hi, I’m Rana Ahmed &#128075;</h3>
           <p>
-            Owner &amp; CEO at Pixel, balancing studies with hands-on graphic design and printing press work in Mymensingh. Every project gets careful attention from initial sketch to final print—so your brand looks intentional both on screen and in hand.
+            Formerly a senior designer at two startups you’ve probably used. Now independent, three clients at a time so every project gets real attention. I sketch on paper, ship in Figma and Webflow, and answer email like a human.
           </p>
         </div>
 
-        <div class="facts-card">
-          <div class="fact-row">
-            <span class="fact-label">Based in</span>
-            <span class="fact-val">Mymensingh &rsaquo;</span>
+        <div class="facts-list-card">
+          <div class="fact-item">
+            <div class="fact-left">
+              <span class="fact-badge fb-blue">&#128205;</span>
+              <span>Based in</span>
+            </div>
+            <div class="fact-right">
+              <span>Mymensingh</span>
+              <span class="fact-chevron">&rsaquo;</span>
+            </div>
           </div>
-          <div class="fact-row">
-            <span class="fact-label">Address</span>
-            <span class="fact-val">Choto Bazar &rsaquo;</span>
+
+          <div class="fact-item">
+            <div class="fact-left">
+              <span class="fact-badge fb-green">&#9200;</span>
+              <span>Experience</span>
+            </div>
+            <div class="fact-right">
+              <span>18 yrs</span>
+              <span class="fact-chevron">&rsaquo;</span>
+            </div>
           </div>
-          <div class="fact-row">
-            <span class="fact-label">Focus</span>
-            <span class="fact-val">Design &amp; Print &rsaquo;</span>
+
+          <div class="fact-item">
+            <div class="fact-left">
+              <span class="fact-badge fb-pink">&#128193;</span>
+              <span>Projects</span>
+            </div>
+            <div class="fact-right">
+              <span>50+</span>
+              <span class="fact-chevron">&rsaquo;</span>
+            </div>
           </div>
-          <div class="fact-row">
-            <span class="fact-label">Availability</span>
-            <span class="fact-val">Open &rsaquo;</span>
+
+          <div class="fact-item">
+            <div class="fact-left">
+              <span class="fact-badge fb-stone">&#9749;</span>
+              <span>Coffee</span>
+            </div>
+            <div class="fact-right">
+              <span>2 max</span>
+              <span class="fact-chevron">&rsaquo;</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section-block" id="services">
-    <div class="container">
-      <div class="section-title-wrap">
-        <span class="script-accent">pick a note, any note</span>
-        <h2>Services</h2>
-      </div>
+    <!-- Services -->
+    <section class="services-section" id="services">
+      <span class="script-label">pick a note, any note</span>
+      <h2 class="section-heading">Services</h2>
 
-      <div class="services-grid">
-        <div class="service-note s-yellow">
-          <div>
-            <h3>Logo &amp; Brand</h3>
-            <p>Distinct logos, color systems, and visual identity ready for print and digital.</p>
-          </div>
-          <div class="service-price">custom quote</div>
+      <div class="services-stack">
+        <div class="sticky-service note-y">
+          <span class="top-center-tape"></span>
+          <h3>Brand sprints</h3>
+          <p>Name, logo, voice and a starter kit in three weeks of honest work.</p>
+          <div class="note-rate">from $6k</div>
         </div>
 
-        <div class="service-note s-blue">
-          <div>
-            <h3>Cards &amp; Flyers</h3>
-            <p>Business cards, brochures, flyers, and promotional print pieces with clean typography.</p>
-          </div>
-          <div class="service-price">fast turnaround</div>
+        <div class="sticky-service note-b">
+          <span class="top-center-tape"></span>
+          <h3>Websites</h3>
+          <p>Design and build, launch included. Webflow or custom code.</p>
+          <div class="note-rate">from $8k</div>
         </div>
 
-        <div class="service-note s-pink">
-          <div>
-            <h3>Banners &amp; Signs</h3>
-            <p>Eye-catching banners, posters, and shop displays tailored for local visibility.</p>
-          </div>
-          <div class="service-price">any size</div>
+        <div class="sticky-service note-p">
+          <span class="top-center-tape"></span>
+          <h3>Product design</h3>
+          <p>Flows, interfaces and systems for software people rely on.</p>
+          <div class="note-rate">monthly</div>
         </div>
 
-        <div class="service-note s-green">
-          <div>
-            <h3>Custom Print</h3>
-            <p>Memo pads, envelopes, packaging elements, and everyday office printing.</p>
-          </div>
-          <div class="service-price">bulk &amp; single</div>
+        <div class="sticky-service note-g">
+          <span class="top-center-tape"></span>
+          <h3>Workshops</h3>
+          <p>One day on a whiteboard with your team. We leave, the clarity stays.</p>
+          <div class="note-rate">$2k / day</div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section-block" id="faq">
-    <div class="container">
-      <div class="section-title-wrap">
-        <span class="script-accent">you were going to ask anyway</span>
-        <h2>Fair questions</h2>
+    <!-- Fair Questions -->
+    <section class="faq-section" id="faq">
+      <span class="script-label">you were going to ask anyway</span>
+      <h2 class="section-heading">Fair questions</h2>
+
+      <div class="chat-thread">
+        <div class="chat-row q-row">
+          <div class="q-bubble">How much does a project cost?</div>
+        </div>
+        <div class="chat-row a-row">
+          <img src="me.jpg" alt="Rana Ahmed" class="a-avatar" />
+          <div class="a-bubble">
+            Brands start at $6k, websites at $8k, product work is monthly. Exact number after one call.
+          </div>
+        </div>
+
+        <div class="chat-row q-row">
+          <div class="q-bubble">How long until we launch?</div>
+        </div>
+        <div class="chat-row a-row">
+          <img src="me.jpg" alt="Rana Ahmed" class="a-avatar" />
+          <div class="a-bubble">
+            Most projects ship in six to eight weeks. You watch progress live on the tracker, so there is never a silent month.
+          </div>
+        </div>
+
+        <div class="chat-row q-row">
+          <div class="q-bubble">What if I only have a messy idea?</div>
+        </div>
+        <div class="chat-row a-row">
+          <img src="me.jpg" alt="Rana Ahmed" class="a-avatar" />
+          <div class="a-bubble">
+            Perfect, that is my favourite starting material. Two sentences in the brief form is genuinely enough.
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="chat-wrap">
-        <div class="bubble-row ask">
-          <div class="bubble-q">How do I place a print or design order?</div>
-        </div>
-        <div class="bubble-row reply">
-          <div class="bubble-avatar">R</div>
-          <div class="bubble-a">Call or message on WhatsApp with your size, quantity, and design file—or tell us if you need design help from scratch.</div>
-        </div>
+    <!-- Closing CTA & Footer -->
+    <section class="closing-block" id="contact">
+      <h2 class="closing-headline">
+        got a messy idea?
+        <span>perfect. bring it.</span>
+      </h2>
+      <a href="mailto:hey@taped.design" class="email-cta">
+        <span>hey@taped.design</span>
+        <span>&#8599;</span>
+      </a>
+    </section>
 
-        <div class="bubble-row ask">
-          <div class="bubble-q">Where is Pixel located in Mymensingh?</div>
-        </div>
-        <div class="bubble-row reply">
-          <div class="bubble-avatar">R</div>
-          <div class="bubble-a">13, GKMC Saha Rd (Choto Bazar), Mymensingh, Bangladesh, 2200.</div>
-        </div>
-
-        <div class="bubble-row ask">
-          <div class="bubble-q">What if I only have a rough idea?</div>
-        </div>
-        <div class="bubble-row reply">
-          <div class="bubble-avatar">R</div>
-          <div class="bubble-a">That works great. Share a quick note or reference and we’ll shape it into a clean layout before printing.</div>
-        </div>
+    <footer class="site-footer">
+      <div class="copy-line">&#169; 2026 Rana Ahmed &#10022; Designed with curiosity</div>
+      <div class="footer-nav">
+        <a href="#work">Style Guide</a>
+        <a href="#about">Licenses</a>
+        <a href="#services">Changelog</a>
+        <a href="#faq">Instructions</a>
       </div>
-    </div>
-  </section>
+      <div class="powered-line">Powered by Webflow</div>
+    </footer>
+  </div>
 
-  <section class="closing-cta" id="contact">
-    <h2>
-      got a messy idea?<br />
-      <span class="blue-italic" style="color:var(--blue);font-style:italic;">perfect. bring it.</span>
-    </h2>
-    <a href="mailto:info@pixel.com.bd" class="email-pill">
-      <span>info@pixel.com.bd</span>
-      <span>&#8599;</span>
-    </a>
-  </section>
-
-  <footer>
-    <div>&copy; 2026 Pixel &bull; 13, GKMC Saha Rd (Choto Bazar), Mymensingh</div>
-    <div class="footer-links">
-      <a href="tel:+8801711139289">+880 1711-139289</a>
-      <span>&bull;</span>
-      <a href="https://pixel.com.bd">pixel.com.bd</a>
-    </div>
-  </footer>
-
-  <div class="bottom-dock" aria-label="Quick contact links">
-    <a href="#work" class="dock-btn dock-ig" title="Selected Work">&#9670;</a>
-    <a href="https://wa.me/8801711139289" target="_blank" rel="noopener" class="dock-btn dock-wa" title="WhatsApp">W</a>
-    <a href="tel:+8801711139289" class="dock-btn dock-tg" title="Call Pixel">&#9742;</a>
-    <a href="mailto:info@pixel.com.bd" class="dock-btn dock-ct" title="Email">&#9993;</a>
+  <div class="floating-dock" aria-label="Quick links">
+    <a href="#work" class="dock-icon di-ig" title="Selected Work">&#9673;</a>
+    <a href="#contact" class="dock-icon di-wa" title="Message">&#9990;</a>
+    <a href="#faq" class="dock-icon di-tg" title="Questions">&#10148;</a>
+    <a href="#about" class="dock-icon di-ct" title="About">&#9783;</a>
   </div>
 
 </body>
