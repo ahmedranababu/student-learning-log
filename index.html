@@ -127,30 +127,61 @@
       position: relative;
     }
 
-    .studio-tag {
+    .founder-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       background: var(--surface);
-      border: 1px solid rgba(23, 22, 21, 0.08);
-      padding: 6px 14px 6px 8px;
+      border: 1px solid rgba(23, 22, 21, 0.07);
+      padding: 6px 18px 6px 7px;
       border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(20, 18, 16, 0.06);
+      font-size: 13.5px;
+      line-height: 1;
     }
 
-    .studio-tag .avatar-mini {
-      width: 24px;
-      height: 24px;
+    .founder-avatar-wrap {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .founder-avatar-wrap img {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
       background: #7b1726;
-      color: #f5a600;
-      display: grid;
-      place-items: center;
+    }
+
+    .online-dot {
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #16a34a;
+      border: 2px solid #ffffff;
+    }
+
+    .founder-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .founder-star {
+      color: #8a8580;
       font-size: 11px;
-      font-weight: 800;
+    }
+
+    .founder-role {
+      font-weight: 500;
+      color: #7c7772;
     }
 
     .hero h1 {
@@ -950,9 +981,14 @@
   </header>
 
   <section class="hero">
-    <div class="studio-tag">
-      <span class="avatar-mini">P</span>
-      <span>Pixel Press &amp; Design &bull; Mymensingh</span>
+    <div class="founder-pill">
+      <div class="founder-avatar-wrap">
+        <img src="me.jpg" alt="Rana Ahmed" />
+        <span class="online-dot"></span>
+      </div>
+      <span class="founder-name">Rana Ahmed</span>
+      <span class="founder-star">&#10022;</span>
+      <span class="founder-role">Owner and CEO</span>
     </div>
 
     <h1>
@@ -1134,9 +1170,9 @@
         </div>
 
         <div class="about-note">
-          <h3>Hi, I’m at Pixel &#128075;</h3>
+          <h3>Hi, I’m Rana Ahmed &#128075;</h3>
           <p>
-            Graphic designer and print press operator in Mymensingh, balancing studies with hands-on design and printing work. Every project gets careful attention from initial sketch to final print—so your brand looks intentional both on screen and in hand.
+            Owner &amp; CEO at Pixel, balancing studies with hands-on graphic design and printing press work in Mymensingh. Every project gets careful attention from initial sketch to final print—so your brand looks intentional both on screen and in hand.
           </p>
         </div>
 
@@ -1217,7 +1253,7 @@
           <div class="bubble-q">How do I place a print or design order?</div>
         </div>
         <div class="bubble-row reply">
-          <div class="bubble-avatar">P</div>
+          <div class="bubble-avatar">R</div>
           <div class="bubble-a">Call or message on WhatsApp with your size, quantity, and design file—or tell us if you need design help from scratch.</div>
         </div>
 
@@ -1225,7 +1261,7 @@
           <div class="bubble-q">Where is Pixel located in Mymensingh?</div>
         </div>
         <div class="bubble-row reply">
-          <div class="bubble-avatar">P</div>
+          <div class="bubble-avatar">R</div>
           <div class="bubble-a">13, GKMC Saha Rd (Choto Bazar), Mymensingh, Bangladesh, 2200.</div>
         </div>
 
@@ -1233,7 +1269,7 @@
           <div class="bubble-q">What if I only have a rough idea?</div>
         </div>
         <div class="bubble-row reply">
-          <div class="bubble-avatar">P</div>
+          <div class="bubble-avatar">R</div>
           <div class="bubble-a">That works great. Share a quick note or reference and we’ll shape it into a clean layout before printing.</div>
         </div>
       </div>
