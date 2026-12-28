@@ -3,28 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pixel — Print &amp; Design Studio, Mymensingh</title>
-  <meta name="description" content="Pixel in Mymensingh. Graphic design and printing press studio committed to quality today, tomorrow and always." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Cramez — Webflow HTML website template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg-grid: #f7f5f0;
-      --grid-line: rgba(31, 29, 27, 0.055);
-      --ink: #171615;
-      --ink-soft: #66615c;
-      --surface: #ffffff;
-      --pill-dark: #141414;
-      --blue: #2563eb;
-      --blue-bubble: #2b6df6;
-      --tape: rgba(247, 217, 114, 0.85);
-      --note-yellow: #fde47f;
-      --note-pink: #f8b4d0;
-      --note-blue: #b8dcff;
-      --note-green: #b9f0c8;
-      --shadow-card: 0 10px 28px rgba(20, 18, 16, 0.07);
-      --shadow-float: 0 14px 34px rgba(20, 18, 16, 0.14);
+      --red: #d91c24;
+      --red-dark: #a61219;
+      --black: #0e0e10;
+      --charcoal: #17171a;
+      --white: #ffffff;
+      --surface: #f4f4f5;
+      --muted: #6b6b70;
+      --light-muted: #a1a1aa;
+      --border: #e4e4e7;
+      --dark-border: rgba(255, 255, 255, 0.12);
     }
 
     * {
@@ -38,1275 +35,2480 @@
     }
 
     body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      color: var(--ink);
-      background-color: var(--bg-grid);
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 44px 44px;
-      line-height: 1.55;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.5;
       overflow-x: hidden;
-      padding-bottom: 96px;
     }
 
-    .script-accent {
-      font-family: "Caveat", cursive;
-      color: var(--blue);
-      font-weight: 700;
-      font-size: clamp(22px, 2.5vw, 28px);
-      display: block;
-      margin-bottom: 4px;
+    .font-display {
+      font-family: "Oswald", "Plus Jakarta Sans", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
-    /* Top Bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      padding: 18px 24px;
+    /* Top Utility Strip */
+    .utility-bar {
+      background: #141416;
+      color: #d4d4d8;
+      font-size: 11px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .utility-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 6px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      background: linear-gradient(to bottom, rgba(247, 245, 240, 0.92), rgba(247, 245, 240, 0.65));
-      backdrop-filter: blur(6px);
-    }
-
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid rgba(23, 22, 21, 0.09);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    }
-
-    .badge-pill img.top-logo {
-      height: 22px;
-      width: auto;
-      display: block;
-    }
-
-    .cta-dark {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--pill-dark);
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .cta-dark:hover {
-      transform: translateY(-2px);
-      background: #252525;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 28px 24px 64px;
-      text-align: center;
-      position: relative;
-    }
-
-    .founder-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid rgba(23, 22, 21, 0.07);
-      padding: 6px 18px 6px 7px;
-      border-radius: 999px;
-      margin-bottom: 24px;
-      box-shadow: 0 6px 20px rgba(20, 18, 16, 0.06);
-      font-size: 13.5px;
-      line-height: 1;
-    }
-
-    .founder-avatar-wrap {
-      position: relative;
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-    }
-
-    .founder-avatar-wrap img {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-      background: #7b1726;
-    }
-
-    .online-dot {
-      position: absolute;
-      right: -1px;
-      bottom: -1px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #16a34a;
-      border: 2px solid #ffffff;
-    }
-
-    .founder-name {
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .founder-star {
-      color: #8a8580;
-      font-size: 11px;
-    }
-
-    .founder-role {
-      font-weight: 500;
-      color: #7c7772;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 6.2vw, 68px);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
-      max-width: 780px;
-      margin: 0 auto 18px;
-    }
-
-    .hero h1 .blue-italic {
-      color: var(--blue);
-      font-style: italic;
-      font-weight: 800;
-    }
-
-    .hero-sub {
-      color: var(--ink-soft);
-      font-size: clamp(14px, 1.6vw, 16px);
-      max-width: 460px;
-      margin: 0 auto 44px;
-    }
-
-    /* Hero Board Stage */
-    .hero-board {
-      position: relative;
-      max-width: 1080px;
-      margin: 0 auto;
-      display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 20px;
     }
 
-    .sticky-note {
-      position: relative;
-      padding: 14px 18px;
-      font-family: "Caveat", cursive;
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.15;
-      color: #1c1b1a;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-      border-radius: 2px;
+    .utility-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
-    .sticky-note::before {
-      content: "";
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 46px;
-      height: 14px;
-      background: var(--tape);
-      border-radius: 1px;
-    }
-
-    .note-yellow { background: var(--note-yellow); transform: rotate(-6deg); }
-    .note-pink { background: var(--note-pink); transform: rotate(5deg); }
-    .note-green { background: var(--note-green); transform: rotate(-4deg); }
-    .note-blue { background: var(--note-blue); transform: rotate(-3deg); }
-
-    .cursor-badge {
+    .utility-left span {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #fff;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
     }
 
-    .cursor-purple { background: #6d4aff; }
-    .cursor-green { background: #16a34a; }
-
-    .board-card {
-      background: var(--surface);
-      border: 1px solid rgba(23, 22, 21, 0.07);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow-card);
-      text-align: left;
+    .utility-right {
+      color: #a1a1aa;
     }
 
-    .hours-card {
-      width: 230px;
-      transform: rotate(-2deg);
+    /* Main Navbar */
+    .main-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 80;
     }
 
-    .hours-card h3 {
-      font-size: 12px;
-      color: var(--ink-soft);
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .hour-row {
+    .nav-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .hour-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .hour-time {
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .hour-desc {
-      font-size: 11px;
-      color: var(--ink-soft);
-    }
-
-    .toggle-pill {
-      width: 34px;
-      height: 18px;
-      border-radius: 999px;
-      background: #22c55e;
+      gap: 20px;
       position: relative;
-      flex-shrink: 0;
     }
 
-    .toggle-pill::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      right: 2px;
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--black);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-logo .red-dot {
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: #fff;
-    }
-
-    .toggle-pill.off {
-      background: #e5e7eb;
-    }
-
-    .toggle-pill.off::after {
-      right: auto;
-      left: 2px;
-    }
-
-    .msg-card {
-      width: 265px;
-      transform: rotate(1.5deg);
-    }
-
-    .msg-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--ink-soft);
-      margin-bottom: 10px;
-    }
-
-    .msg-badge {
-      background: #dcfce7;
-      color: #15803d;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-
-    .msg-card h4 {
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .msg-card p {
-      font-size: 12px;
-      color: var(--ink-soft);
-      line-height: 1.45;
-    }
-
-    .loop-card {
-      width: 290px;
-      background: #141416;
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 20px;
-      transform: rotate(-1.5deg);
-    }
-
-    .loop-card .muted {
-      font-size: 11px;
-      color: #a1a1aa;
-    }
-
-    .loop-card h4 {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 4px 0 18px;
-    }
-
-    .loop-steps {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-      margin-bottom: 16px;
-      font-size: 10.5px;
-      color: #d4d4d8;
-    }
-
-    .loop-steps::before {
-      content: "";
-      position: absolute;
-      top: 9px;
-      left: 16px;
-      right: 16px;
-      height: 2px;
-      background: #2e2e34;
-    }
-
-    .step-item {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-    }
-
-    .step-dot {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      margin: 0 auto 5px;
-      background: #27272a;
-      border: 2px solid #52525b;
-    }
-
-    .step-dot.done {
-      background: var(--blue);
-      border-color: var(--blue);
-    }
-
-    .loop-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: #a1a1aa;
-    }
-
-    .loop-pill {
-      background: var(--blue);
-      color: #fff;
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-
-    .mini-stack {
-      display: grid;
-      gap: 10px;
-      width: 190px;
-    }
-
-    .mini-pill {
-      background: var(--surface);
-      border: 1px solid rgba(23, 22, 21, 0.07);
-      border-radius: 12px;
-      padding: 10px 12px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .mini-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .mini-pill strong {
-      display: block;
-      font-size: 12px;
-      line-height: 1.2;
-    }
-
-    .mini-pill span {
-      font-size: 10.5px;
-      color: var(--ink-soft);
-    }
-
-    /* Section Headings */
-    .section-block {
-      padding: 72px 0;
-    }
-
-    .section-title-wrap {
-      text-align: center;
-      margin-bottom: 44px;
-    }
-
-    .section-title-wrap h2 {
-      font-size: clamp(32px, 4.5vw, 48px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
-
-    /* Selected Work */
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 34px;
-    }
-
-    .taped-card {
-      position: relative;
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 14px 14px 18px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid rgba(23, 22, 21, 0.06);
-      transition: transform 0.2s ease;
-    }
-
-    .taped-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .taped-card:nth-child(odd) {
-      transform: rotate(-1.2deg);
-    }
-
-    .taped-card:nth-child(even) {
-      transform: rotate(1.2deg);
-    }
-
-    .taped-card:hover {
-      transform: rotate(0deg) translateY(-4px);
-    }
-
-    .taped-card::before,
-    .taped-card::after {
-      content: "";
-      position: absolute;
-      top: -10px;
-      width: 64px;
-      height: 20px;
-      background: var(--tape);
-      z-index: 3;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    }
-
-    .taped-card::before {
-      left: 24px;
-      transform: rotate(-16deg);
-    }
-
-    .taped-card::after {
-      right: 24px;
-      transform: rotate(16deg);
-    }
-
-    .work-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      margin-bottom: 14px;
-      position: relative;
-    }
-
-    .thumb-1 { background: linear-gradient(135deg, #2b1016, #7b1726); color: #fff; }
-    .thumb-2 { background: linear-gradient(135deg, #f5a600, #d97706); color: #171615; }
-    .thumb-3 { background: linear-gradient(135deg, #1e293b, #0f172a); color: #f8fafc; }
-    .thumb-4 { background: linear-gradient(135deg, #f3e8ff, #fde68a); color: #171615; }
-
-    .work-placeholder-mark {
-      text-align: center;
-    }
-
-    .work-placeholder-mark .big-word {
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .work-placeholder-mark .sub-tag {
-      font-size: 12px;
-      opacity: 0.85;
+      background: var(--red);
+      display: inline-block;
       margin-top: 4px;
     }
 
-    .work-meta {
+    .nav-links {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 0 4px;
-    }
-
-    .work-meta h3 {
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .work-meta h3 span {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-soft);
-      margin-left: 6px;
-    }
-
-    .work-year {
-      font-size: 15px;
-      font-weight: 700;
-      color: #a19c96;
-    }
-
-    /* About */
-    .about-layout {
-      display: grid;
-      grid-template-columns: 200px 1fr 240px;
-      gap: 24px;
       align-items: center;
+      gap: 26px;
+      list-style: none;
     }
 
-    .pinned-photo {
-      background: var(--surface);
-      padding: 10px 10px 14px;
-      border-radius: 6px;
-      box-shadow: var(--shadow-card);
-      transform: rotate(-3deg);
-      position: relative;
-      text-align: center;
+    .nav-links a,
+    .nav-links button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .pinned-photo::before {
-      content: "";
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #dc2626;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
-      z-index: 2;
+    .nav-links a:hover,
+    .nav-links button:hover {
+      color: var(--red);
     }
 
-    .pinned-photo .photo-frame {
-      position: relative;
-      height: 185px;
-      border-radius: 4px;
-      overflow: hidden;
-      background: #2b2623;
-    }
-
-    .pinned-photo .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-
-    .pinned-photo .photo-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 14px 8px 6px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
-      color: #ffffff;
+    .get-started-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--red);
+      color: var(--white);
+      text-decoration: none;
       font-size: 11px;
-      font-weight: 600;
-      line-height: 1.2;
-    }
-
-    .about-note {
-      background: var(--surface);
-      padding: 28px 30px;
-      border-radius: 6px;
-      box-shadow: var(--shadow-card);
-      position: relative;
-      transform: rotate(0.8deg);
-    }
-
-    .about-note::before {
-      content: "";
-      position: absolute;
-      top: -9px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 64px;
-      height: 18px;
-      background: var(--tape);
-    }
-
-    .about-note h3 {
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .about-note p {
-      color: var(--ink-soft);
-      font-size: 14.5px;
-      line-height: 1.65;
-    }
-
-    .facts-card {
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 8px 16px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid rgba(23, 22, 21, 0.06);
-    }
-
-    .fact-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 4px;
-      border-bottom: 1px solid rgba(23, 22, 21, 0.06);
-      font-size: 13px;
-    }
-
-    .fact-row:last-child {
-      border-bottom: none;
-    }
-
-    .fact-label {
-      color: var(--ink-soft);
-      font-weight: 500;
-    }
-
-    .fact-val {
       font-weight: 700;
-      color: var(--ink);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
     }
 
-    /* Services */
-    .services-grid {
+    .get-started-btn:hover {
+      background: var(--red-dark);
+    }
+
+    /* All Pages Mega Dropdown */
+    .mega-dropdown {
+      display: none;
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      transform: translateX(-50%);
+      width: min(860px, 94vw);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.14);
+      z-index: 95;
+    }
+
+    .mega-dropdown.open {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      gap: 24px;
     }
 
-    .service-note {
-      padding: 24px 20px 26px;
-      border-radius: 4px;
-      box-shadow: var(--shadow-card);
+    .mega-col h4 {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--light-muted);
+      margin-bottom: 12px;
+    }
+
+    .mega-col a {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #27272a;
+      text-decoration: none;
+      padding: 5px 0;
+    }
+
+    .mega-col a:hover {
+      color: var(--red);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: #e9eaec;
       position: relative;
-      min-height: 215px;
+      overflow: hidden;
+      min-height: 640px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .service-note::before {
-      content: "";
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 54px;
-      height: 16px;
-      background: rgba(255, 255, 255, 0.65);
-    }
-
-    .s-yellow { background: var(--note-yellow); transform: rotate(-1.5deg); }
-    .s-blue { background: var(--note-blue); transform: rotate(1.2deg); }
-    .s-pink { background: var(--note-pink); transform: rotate(-1deg); }
-    .s-green { background: var(--note-green); transform: rotate(1.5deg); }
-
-    .service-note h3 {
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .service-note p {
-      font-size: 13px;
-      color: #272523;
-      line-height: 1.5;
-    }
-
-    .service-price {
-      font-family: "Caveat", cursive;
-      font-size: 22px;
-      font-weight: 700;
-      margin-top: 16px;
-      color: #171615;
-    }
-
-    /* FAQ Chat */
-    .chat-wrap {
-      max-width: 680px;
+    .hero-main {
+      max-width: 1380px;
+      width: 100%;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .bubble-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-    }
-
-    .bubble-row.ask {
-      justify-content: flex-end;
-    }
-
-    .bubble-row.reply {
-      justify-content: flex-start;
-    }
-
-    .bubble-q {
-      background: var(--blue-bubble);
-      color: #ffffff;
-      padding: 11px 16px;
-      border-radius: 16px 16px 4px 16px;
-      font-size: 13.5px;
-      font-weight: 600;
-      max-width: 78%;
-      box-shadow: 0 6px 16px rgba(43, 109, 246, 0.22);
-    }
-
-    .bubble-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #7b1726;
-      color: #f5a600;
-      font-size: 11px;
-      font-weight: 800;
+      padding: 36px 28px 24px;
       display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      grid-template-columns: 1.05fr 1fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      flex: 1;
     }
 
-    .bubble-a {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid rgba(23, 22, 21, 0.07);
-      padding: 13px 16px;
-      border-radius: 16px 16px 16px 4px;
-      font-size: 13.5px;
-      color: var(--ink-soft);
-      max-width: 78%;
-      box-shadow: var(--shadow-card);
-    }
-
-    /* Closing CTA & Footer */
-    .closing-cta {
-      text-align: center;
-      padding: 88px 24px 44px;
-    }
-
-    .closing-cta h2 {
-      font-size: clamp(34px, 5vw, 54px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
+    .hero-headline {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(56px, 7.2vw, 104px);
+      font-weight: 700;
+      line-height: 0.94;
+      text-transform: uppercase;
+      color: var(--black);
       margin-bottom: 24px;
     }
 
-    .email-pill {
+    .hero-play-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--pill-dark);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 13px 22px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      justify-content: center;
+      width: 66px;
+      height: 46px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #c2410c, #dc2626);
+      color: var(--white);
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(217, 28, 36, 0.35);
       transition: transform 0.15s ease;
     }
 
-    .email-pill:hover {
-      transform: translateY(-2px);
+    .hero-play-trigger:hover {
+      transform: scale(1.05);
     }
 
-    footer {
-      text-align: center;
-      padding: 24px 24px 40px;
-      font-size: 12.5px;
-      color: var(--ink-soft);
-    }
-
-    footer .footer-links {
-      margin-top: 8px;
+    .hero-center-portrait {
       display: flex;
+      align-items: flex-end;
       justify-content: center;
+      align-self: stretch;
+      position: relative;
+    }
+
+    .hero-center-portrait svg {
+      width: 100%;
+      max-width: 440px;
+      height: 520px;
+      display: block;
+    }
+
+    .hero-right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      position: relative;
+    }
+
+    .award-stamp {
+      align-self: flex-end;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(20, 20, 22, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #27272a;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 10px;
+    }
+
+    .award-stamp .heart-mark {
+      color: var(--red);
+      font-size: 15px;
+      margin: 4px 0;
+    }
+
+    .hero-subcopy {
+      font-size: 13.5px;
+      color: #27272a;
+      line-height: 1.55;
+      max-width: 280px;
+    }
+
+    .btn-dark-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--black);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 11px 16px;
+      border-radius: 5px;
+    }
+
+    .btn-dark-arrow .arr {
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    /* Client Logo Marquee Strip */
+    .logo-strip {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 3;
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
       gap: 14px;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .logo-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 144px;
+      height: 54px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: #f4f4f5;
+      color: #52525b;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: background 0.15s ease, color 0.15s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-chip:hover,
+    .brand-chip.active {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    /* Video Modal */
+    .video-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .video-modal-backdrop.open {
+      display: flex;
+    }
+
+    .video-modal-box {
+      width: min(860px, 100%);
+      background: #09090b;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      position: relative;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--black);
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .modal-controls {
+      background: #141416;
+      color: var(--white);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    /* About Us & Slider Section */
+    .about-section {
+      padding: 82px 0 68px;
+      background: var(--white);
+    }
+
+    .about-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 44px;
       flex-wrap: wrap;
     }
 
-    footer .footer-links a {
-      color: var(--ink-soft);
-      text-decoration: none;
-    }
-
-    /* Floating Bottom Dock */
-    .bottom-dock {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(23, 22, 21, 0.08);
-      padding: 7px 10px;
-      border-radius: 16px;
+    .eyebrow-red {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      box-shadow: var(--shadow-float);
+      gap: 6px;
     }
 
-    .dock-btn {
+    .eyebrow-red::before {
+      content: "•";
+      font-size: 14px;
+    }
+
+    .about-heading {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(42px, 5vw, 68px);
+      font-weight: 700;
+      line-height: 0.98;
+      text-transform: uppercase;
+      max-width: 620px;
+    }
+
+    .about-side-copy {
+      max-width: 360px;
+      padding-top: 24px;
+    }
+
+    .about-side-copy p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.58;
+    }
+
+    .discover-link {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .discover-link span {
+      color: var(--red);
+    }
+
+    .stats-showcase {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .stats-visual-box {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #18181b;
+      min-height: 360px;
+      position: relative;
+    }
+
+    .stats-visual-box svg {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      display: block;
+    }
+
+    .stats-info-panel {
+      background: #f4f4f5;
+      border-radius: 12px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+    }
+
+    .stat-big-num {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(54px, 6vw, 84px);
+      font-weight: 700;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    .stat-big-label {
+      font-family: "Oswald", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-top: 8px;
+      color: var(--black);
+    }
+
+    .stat-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      max-width: 280px;
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+
+    .slider-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .circle-nav-btn {
       width: 34px;
       height: 34px;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      text-decoration: none;
-      color: #fff;
+      border-radius: 50%;
+      border: 1px solid #d4d4d8;
+      background: var(--white);
+      color: var(--black);
       font-size: 13px;
       font-weight: 700;
-      transition: transform 0.15s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
     }
 
-    .dock-btn:hover {
-      transform: translateY(-2px);
+    .circle-nav-btn.active,
+    .circle-nav-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
     }
 
-    .dock-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
-    .dock-wa { background: #22c55e; }
-    .dock-tg { background: #3b82f6; }
-    .dock-ct { background: #18181b; }
+    /* Dark Services Section */
+    .dark-services-section {
+      background: #0a0a0c;
+      color: var(--white);
+      padding: 84px 0 92px;
+    }
 
-    @media (max-width: 900px) {
-      .work-grid {
+    .dark-top-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .dark-section-title {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(44px, 5.6vw, 76px);
+      font-weight: 700;
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .view-all-white {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .view-all-white span {
+      color: var(--red);
+    }
+
+    .services-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .service-card {
+      background: #141417;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 22px 20px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .service-card:hover,
+    .service-card.active {
+      border-color: rgba(217, 28, 36, 0.55);
+      transform: translateY(-3px);
+    }
+
+    .service-card-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 0;
+    }
+
+    .service-card:hover .service-card-bg,
+    .service-card.active .service-card-bg {
+      opacity: 0.48;
+    }
+
+    .service-card-content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .service-card h3 {
+      font-family: "Oswald", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .service-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #a1a1aa;
+    }
+
+    .service-card p {
+      font-size: 12px;
+      color: #d4d4d8;
+      line-height: 1.52;
+      margin-top: 14px;
+    }
+
+    .service-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 28px;
+    }
+
+    .cube-icon {
+      width: 24px;
+      height: 24px;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      border-radius: 4px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 11px;
+      color: var(--white);
+    }
+
+    .view-more-red-btn {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--red);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 13px;
+      border-radius: 5px;
+    }
+
+    .service-card:hover .view-more-red-btn,
+    .service-card.active .view-more-red-btn {
+      display: inline-flex;
+    }
+
+    /* Why Choose Us Section */
+    .why-section {
+      background: var(--white);
+      padding: 84px 0 56px;
+    }
+
+    .why-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 42px;
+      flex-wrap: wrap;
+    }
+
+    .why-heading {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(44px, 5.4vw, 72px);
+      font-weight: 700;
+      line-height: 0.96;
+      text-transform: uppercase;
+      max-width: 680px;
+    }
+
+    .why-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .why-box-light {
+      background: #f4f4f5;
+      border-radius: 10px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .why-box-light h3 {
+      font-family: "Oswald", sans-serif;
+      font-size: 20px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .why-box-light p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .avatar-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-mini-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #d4d4d8;
+      border: 2px solid var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #18181b;
+    }
+
+    .avatar-plus-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ninety-nine-num {
+      font-family: "Oswald", sans-serif;
+      font-size: 76px;
+      font-weight: 700;
+      color: var(--red);
+      line-height: 0.95;
+    }
+
+    .ninety-nine-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .why-team-photo-card {
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      min-height: 300px;
+      background: #27272a;
+    }
+
+    .why-overlay-box {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      background: rgba(14, 14, 16, 0.88);
+      color: var(--white);
+      padding: 18px;
+      border-radius: 8px;
+    }
+
+    .why-overlay-box h4 {
+      font-family: "Oswald", sans-serif;
+      font-size: 18px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* Scrolling Banner Strip */
+    .build-banner {
+      padding: 36px 0 28px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .build-banner-track {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(58px, 8vw, 118px);
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #e4e4e7;
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+
+    /* Dark Portfolio Section */
+    .dark-portfolio-section {
+      background: #0a0a0c;
+      color: var(--white);
+      padding: 76px 0 84px;
+    }
+
+    .portfolio-row-item {
+      border-top: 1px solid var(--dark-border);
+      padding: 26px 0;
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      gap: 24px;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .portfolio-row-item:last-child {
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .portfolio-idx {
+      font-size: 12px;
+      font-weight: 700;
+      color: #a1a1aa;
+    }
+
+    .portfolio-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .portfolio-row-title {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .portfolio-thumb-preview {
+      width: 112px;
+      height: 68px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .portfolio-row-item:hover .portfolio-thumb-preview,
+    .portfolio-row-item.active .portfolio-thumb-preview {
+      display: block;
+    }
+
+    .portfolio-arrow-badge {
+      width: 44px;
+      height: 28px;
+      border-radius: 999px;
+      background: #27272a;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: background 0.15s ease;
+    }
+
+    .portfolio-row-item:hover .portfolio-arrow-badge,
+    .portfolio-row-item.active .portfolio-arrow-badge {
+      background: var(--red);
+    }
+
+    .portfolio-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pill-outline-dark {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 11px;
+      color: #e4e4e7;
+    }
+
+    /* Awards Section */
+    .awards-section {
+      background: var(--white);
+      padding: 84px 0;
+    }
+
+    .awards-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: center;
+      margin-top: 32px;
+    }
+
+    .award-portrait-box {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #18181b;
+    }
+
+    .award-row {
+      border-bottom: 1px solid var(--border);
+      padding: 22px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .award-name {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(20px, 2.3vw, 28px);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .award-badge-hover {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .award-row:hover .award-badge-hover {
+      display: inline-flex;
+    }
+
+    .award-year {
+      font-size: 13px;
+      font-weight: 700;
+      color: #52525b;
+    }
+
+    /* Testimonials Section */
+    .testimonials-section {
+      background: #0a0a0c;
+      color: var(--white);
+      padding: 82px 0 88px;
+    }
+
+    .review-stage {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      margin-top: 36px;
+      align-items: stretch;
+    }
+
+    .review-photo-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #18181b;
+      position: relative;
+      min-height: 380px;
+    }
+
+    .review-nav-pair {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      display: flex;
+      gap: 8px;
+      z-index: 3;
+    }
+
+    .review-quote-card {
+      background: var(--white);
+      color: var(--black);
+      border-radius: 14px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stars-red {
+      color: var(--red);
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .review-quote-text {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.18;
+      color: var(--black);
+    }
+
+    .reviewer-meta {
+      margin-top: 28px;
+    }
+
+    .reviewer-meta strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .reviewer-meta span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Team Section */
+    .team-section {
+      background: var(--white);
+      padding: 84px 0 64px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .team-card {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .team-img-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f4f4f5;
+      aspect-ratio: 4 / 4.6;
+      position: relative;
+    }
+
+    .team-social-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      background: #141416;
+      color: var(--white);
+      border-radius: 8px;
+      padding: 7px 14px;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .team-card:hover .team-social-bar {
+      display: inline-flex;
+    }
+
+    .team-social-bar a {
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .team-social-bar a:hover {
+      color: var(--red);
+    }
+
+    .team-name {
+      font-family: "Oswald", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+
+    .team-role {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Request a Quote Section */
+    .quote-section {
+      background: var(--white);
+      padding: 36px 0 82px;
+    }
+
+    .quote-giant-bg {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(64px, 10vw, 148px);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #f4f4f5;
+      line-height: 0.92;
+      margin-bottom: -24px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .quote-banner-box {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      min-height: 520px;
+      background: linear-gradient(120deg, rgba(166, 18, 25, 0.92), rgba(20, 20, 24, 0.85));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      padding: 40px;
+      align-items: center;
+      color: var(--white);
+    }
+
+    .quote-left-title {
+      font-family: "Oswald", sans-serif;
+      font-size: clamp(44px, 5vw, 68px);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.98;
+      margin-bottom: 140px;
+    }
+
+    .support-row-bottom {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    .quote-form-card {
+      background: rgba(15, 15, 18, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .quote-form-card h3 {
+      font-family: "Oswald", sans-serif;
+      font-size: 26px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .quote-form-card p {
+      font-size: 12px;
+      color: #d4d4d8;
+      margin-bottom: 18px;
+    }
+
+    .form-field {
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 11px;
+      color: #e4e4e7;
+      margin-bottom: 5px;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+
+    .form-field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .submit-red-btn {
+      width: 100%;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    /* FAQ Accordion Section */
+    .faq-section {
+      background: var(--white);
+      padding: 64px 0 84px;
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 36px;
+      align-items: start;
+      margin-top: 28px;
+    }
+
+    .faq-photo-box {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #dc2626;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+
+    .faq-question-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: "Oswald", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--black);
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      display: none;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.58;
+      padding-top: 10px;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer-wrap {
+      background: #0a0a0c;
+      color: var(--white);
+      padding: 54px 0 32px;
+    }
+
+    .footer-brand-hero {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(76px, 14vw, 180px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.92;
+      color: rgba(255, 255, 255, 0.92);
+      padding: 28px 24px 36px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 75% 40%, rgba(217, 28, 36, 0.72), rgba(24, 24, 28, 0.96));
+      margin-bottom: -44px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-dark-box {
+      background: #141417;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 44px 36px 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 0.7fr 0.7fr;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+
+    .footer-col h4 {
+      font-family: "Oswald", sans-serif;
+      font-size: 15px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      color: var(--white);
+    }
+
+    .footer-col a {
+      display: block;
+      color: #a1a1aa;
+      text-decoration: none;
+      font-size: 12px;
+      padding: 4px 0;
+    }
+
+    .footer-col a:hover {
+      color: var(--white);
+    }
+
+    .newsletter-row {
+      display: flex;
+      gap: 8px;
+      max-width: 300px;
+      margin-top: 10px;
+    }
+
+    .newsletter-row input {
+      flex: 1;
+      background: #27272a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 9px 12px;
+      color: var(--white);
+      font-size: 12px;
+    }
+
+    .newsletter-row button {
+      width: 36px;
+      border-radius: 6px;
+      border: none;
+      background: var(--red);
+      color: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer-bottom-bar {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #71717a;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-main,
+      .stats-showcase,
+      .why-columns,
+      .awards-layout,
+      .review-stage,
+      .quote-banner-box,
+      .faq-layout,
+      .footer-grid {
         grid-template-columns: 1fr;
       }
 
-      .about-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .services-grid {
+      .services-cards-grid,
+      .team-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 560px) {
-      .services-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
       }
 
-      .bubble-q,
-      .bubble-a {
-        max-width: 88%;
+      .services-cards-grid,
+      .team-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <a href="#" class="badge-pill">
-      <img src="logo.png" alt="Pixel Logo" class="top-logo" />
-      <span>Pixel &bull; 2026</span>
-    </a>
-    <a href="#contact" class="cta-dark">
-      <span>Order / Brief</span>
-      <span>&#8599;</span>
-    </a>
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div class="utility-left">
+        <span>&#9742; +880 123 456</span>
+        <span>&#9993; hello@cramez.com</span>
+      </div>
+      <div class="utility-right">
+        Working hours: Mon - Sun 8:00 - 18:00
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="main-nav">
+    <div class="nav-inner">
+      <a href="#" class="brand-logo">
+        <span>Cramez</span>
+        <span class="red-dot"></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#top">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#portfolio">PORTFOLIO</a></li>
+        <li><a href="#services">SERVICES</a></li>
+        <li>
+          <button type="button" id="allPagesToggle">
+            ALL PAGES <span>&#9662;</span>
+          </button>
+        </li>
+      </ul>
+
+      <a href="#quote" class="get-started-btn">
+        <span>GET STARTED</span>
+        <span>&#8594;</span>
+      </a>
+
+      <!-- All Pages Dropdown -->
+      <div class="mega-dropdown" id="allPagesMenu">
+        <div class="mega-col">
+          <h4>MAIN PAGES</h4>
+          <a href="#top">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#portfolio">Portfolio 1</a>
+          <a href="#portfolio">Portfolio 2</a>
+          <a href="#services">Services</a>
+        </div>
+        <div class="mega-col">
+          <h4>INNER PAGES</h4>
+          <a href="#team">Our Team</a>
+          <a href="#services">Pricing</a>
+          <a href="#portfolio">Blog</a>
+          <a href="#quote">Contact</a>
+        </div>
+        <div class="mega-col">
+          <h4>SINGLE PAGES</h4>
+          <a href="#services">Service Details</a>
+          <a href="#portfolio">Projects Single</a>
+          <a href="#portfolio">Blog Single</a>
+        </div>
+        <div class="mega-col">
+          <h4>UTILITY PAGES</h4>
+          <a href="#faq">Error Page</a>
+          <a href="#faq">Style Guide</a>
+          <a href="#faq">Licenses</a>
+          <a href="#faq">Changelog</a>
+          <a href="#faq">Instructions</a>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <section class="hero">
-    <div class="founder-pill">
-      <div class="founder-avatar-wrap">
-        <img src="me.jpg" alt="Rana Ahmed" />
-        <span class="online-dot"></span>
+  <!-- Hero Section -->
+  <section class="hero-section" id="top">
+    <div class="hero-main">
+      <div>
+        <h1 class="hero-headline">
+          CREATIVITY<br />
+          THAT DRIVES<br />
+          SUCCESS
+        </h1>
+        <button type="button" class="hero-play-trigger" id="openVideoBtn" aria-label="Play reel">
+          &#9654;
+        </button>
       </div>
-      <span class="founder-name">Rana Ahmed</span>
-      <span class="founder-star">&#10022;</span>
-      <span class="founder-role">Owner and CEO</span>
+
+      <div class="hero-center-portrait">
+        <svg viewBox="0 0 420 520" xmlns="http://www.w3.org/2000/svg" aria-label="VR creative portrait">
+          <rect width="420" height="520" fill="#e5e7eb" />
+          <ellipse cx="210" cy="495" rx="150" ry="70" fill="#dc2626" />
+          <path d="M75 520 C85 415 135 372 210 372 C285 372 335 415 345 520 Z" fill="#b91c1c" />
+          <path d="M125 385 L125 460 M165 375 L165 470 M210 372 L210 475 M255 375 L255 470 M295 385 L295 460" stroke="#991b1b" stroke-width="4" stroke-dasharray="6 4" />
+          <circle cx="215" cy="245" r="78" fill="#f1c27d" />
+          <path d="M135 215 C120 155 170 115 235 125 C285 132 305 180 285 245 C295 295 280 345 250 375" fill="none" stroke="#5c3a21" stroke-width="26" stroke-linecap="round" />
+          <!-- VR Headset -->
+          <rect x="165" y="176" width="142" height="82" rx="18" fill="#ffffff" stroke="#d4d4d8" stroke-width="3" />
+          <rect x="252" y="182" width="54" height="70" rx="12" fill="#18181b" />
+          <path d="M138 198 L168 198 L168 236 L138 236 Z" fill="#27272a" />
+          <path d="M185 296 Q218 320 256 294" fill="none" stroke="#7c2d12" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div class="hero-right-col">
+        <div class="award-stamp">
+          <span>AWARD-WINNING</span>
+          <span class="heart-mark">&#10084;</span>
+          <span>DESIGNER SINCE 2020</span>
+        </div>
+
+        <p class="hero-subcopy">
+          Through creativity and innovation, we empower brands to connect, inspire, and achieve long term success.
+        </p>
+
+        <a href="#about" class="btn-dark-arrow">
+          <span>DISCOVER MORE</span>
+          <span class="arr">&#8594;</span>
+        </a>
+      </div>
     </div>
 
-    <h1>
-      We think in markers,<br />
-      <span class="blue-italic">ship in pixels.</span>
-    </h1>
-
-    <p class="hero-sub">
-      I craft crisp brand identities, packaging, and print media for people who care about detail. Committed to provide the best: today, tomorrow and always.
-    </p>
-
-    <div class="hero-board">
-      <div class="sticky-note note-yellow">strategy before pretty</div>
-      <div class="cursor-badge cursor-purple">&#9698; Designer</div>
-
-      <div class="board-card hours-card">
-        <h3>Working hours</h3>
-        <div class="hour-row">
-          <div>
-            <div class="hour-time">9:00</div>
-            <div class="hour-desc">design &amp; press prep</div>
-          </div>
-          <div class="toggle-pill"></div>
-        </div>
-        <div class="hour-row">
-          <div>
-            <div class="hour-time">14:00</div>
-            <div class="hour-desc">proofs &amp; client calls</div>
-          </div>
-          <div class="toggle-pill"></div>
-        </div>
-        <div class="hour-row">
-          <div>
-            <div class="hour-time">23:00</div>
-            <div class="hour-desc">definitely not printing</div>
-          </div>
-          <div class="toggle-pill off"></div>
-        </div>
-      </div>
-
-      <div class="board-card msg-card">
-        <div class="msg-top">
-          <span class="msg-badge">Client Proof</span>
-          <span>now</span>
-        </div>
-        <h4>Choto Bazar Print Desk</h4>
-        <p>“Sharp colors, clean cuts, and fast turnaround on cards, banners, and custom print jobs in Mymensingh.”</p>
-      </div>
-
-      <div class="loop-card">
-        <div class="muted">Print Pipeline 2.0</div>
-        <h4>Every job stays on track</h4>
-        <div class="loop-steps">
-          <div class="step-item">
-            <div class="step-dot done"></div>
-            <div>Brief</div>
-          </div>
-          <div class="step-item">
-            <div class="step-dot done"></div>
-            <div>Design</div>
-          </div>
-          <div class="step-item">
-            <div class="step-dot"></div>
-            <div>Press</div>
-          </div>
-        </div>
-        <div class="loop-footer">
-          <span class="loop-pill">Ready for Proof</span>
-          <span>Same-day options</span>
-        </div>
-      </div>
-
-      <div class="mini-stack">
-        <div class="mini-pill">
-          <div class="mini-dot" style="background:#ede9fe;color:#5b21b6;">&#10022;</div>
-          <div>
-            <strong>Brand &amp; Logo</strong>
-            <span>Vector &amp; identity</span>
-          </div>
-        </div>
-        <div class="mini-pill">
-          <div class="mini-dot" style="background:#dcfce7;color:#15803d;">&#9635;</div>
-          <div>
-            <strong>Print Media</strong>
-            <span>Cards, flyers, boxes</span>
-          </div>
-        </div>
-        <div class="mini-pill">
-          <div class="mini-dot" style="background:#dbeafe;color:#1d4ed8;">&#9783;</div>
-          <div>
-            <strong>Large Format</strong>
-            <span>Banners &amp; signage</span>
-          </div>
-        </div>
-        <div class="sticky-note note-green" style="margin-top:4px;font-size:19px;">ship it sharp!</div>
-      </div>
-
-      <div class="sticky-note note-pink">less, but better</div>
-      <div class="cursor-badge cursor-green">&#9698; Press</div>
-    </div>
-  </section>
-
-  <section class="section-block" id="work">
-    <div class="container">
-      <div class="section-title-wrap">
-        <span class="script-accent">taped up for the client review</span>
-        <h2>Selected work</h2>
-      </div>
-
-      <div class="work-grid">
-        <article class="taped-card">
-          <div class="work-thumb thumb-1">
-            <div class="work-placeholder-mark">
-              <div class="big-word">PIXEL PRESS</div>
-              <div class="sub-tag">Brand Identity &amp; Stationery Mockup</div>
-            </div>
-          </div>
-          <div class="work-meta">
-            <h3>Pixel Identity <span>Sharp brand &amp; print system.</span></h3>
-            <span class="work-year">2026</span>
-          </div>
-        </article>
-
-        <article class="taped-card">
-          <div class="work-thumb thumb-2">
-            <div class="work-placeholder-mark">
-              <div class="big-word">PACKAGING</div>
-              <div class="sub-tag">Custom Boxes, Labels &amp; Tags</div>
-            </div>
-          </div>
-          <div class="work-meta">
-            <h3>Packaging Suite <span>Built to stand out on shelves.</span></h3>
-            <span class="work-year">2026</span>
-          </div>
-        </article>
-
-        <article class="taped-card">
-          <div class="work-thumb thumb-3">
-            <div class="work-placeholder-mark">
-              <div class="big-word">CARDS &amp; FLYERS</div>
-              <div class="sub-tag">High-Contrast Print Collateral</div>
-            </div>
-          </div>
-          <div class="work-meta">
-            <h3>Print Essentials <span>Clean layout, crisp finish.</span></h3>
-            <span class="work-year">2026</span>
-          </div>
-        </article>
-
-        <article class="taped-card">
-          <div class="work-thumb thumb-4">
-            <div class="work-placeholder-mark">
-              <div class="big-word">BANNERS</div>
-              <div class="sub-tag">Promotional &amp; Event Displays</div>
-            </div>
-          </div>
-          <div class="work-meta">
-            <h3>Campaign Displays <span>Bold visuals at any scale.</span></h3>
-            <span class="work-year">2026</span>
-          </div>
-        </article>
+    <!-- Client Logo Carousel -->
+    <div class="logo-strip">
+      <div class="marquee-track" id="logoMarquee">
+        <div class="brand-chip">Bamart</div>
+        <div class="brand-chip">Busa</div>
+        <div class="brand-chip">ASKAO</div>
+        <div class="brand-chip">IBOSOS</div>
+        <div class="brand-chip">iSusA</div>
+        <div class="brand-chip">RoseBoss</div>
+        <div class="brand-chip">IBsmart</div>
+        <div class="brand-chip">Bamart</div>
+        <div class="brand-chip">Busa</div>
+        <div class="brand-chip">ASKAO</div>
+        <div class="brand-chip">IBOSOS</div>
+        <div class="brand-chip">iSusA</div>
+        <div class="brand-chip">RoseBoss</div>
+        <div class="brand-chip">IBsmart</div>
       </div>
     </div>
   </section>
 
-  <section class="section-block" id="about">
-    <div class="container">
-      <div class="section-title-wrap">
-        <span class="script-accent">the designer behind the press</span>
-        <h2>About</h2>
+  <!-- Video Preview Modal -->
+  <div class="video-modal-backdrop" id="videoModal">
+    <div class="video-modal-box">
+      <button type="button" class="modal-close-btn" id="closeVideoBtn">&times;</button>
+      <svg viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+        <rect width="800" height="440" fill="#cbd5e1" />
+        <polygon points="0,330 220,160 430,330" fill="#94a3b8" />
+        <polygon points="280,330 530,130 800,330" fill="#64748b" />
+        <rect x="0" y="330" width="800" height="110" fill="#78716c" />
+        <!-- Red Plane -->
+        <path d="M350 285 L680 265 L710 292 L365 312 Z" fill="#dc2626" />
+        <polygon points="620,270 675,185 705,270" fill="#b91c1c" />
+        <!-- Person in Orange Jacket -->
+        <circle cx="388" cy="212" r="22" fill="#7c4a2d" />
+        <rect x="366" y="236" width="44" height="72" rx="10" fill="#ea580c" />
+      </svg>
+      <div class="modal-controls">
+        <span>&#9654; Reel Preview</span>
+        <span id="videoTimer">0:00 / 0:10</span>
       </div>
+    </div>
+  </div>
 
-      <div class="about-layout">
-        <div class="pinned-photo">
-          <div class="photo-frame">
-            <img src="me.jpg" alt="Rana Ahmed" />
-            <div class="photo-caption">Mymensingh, BD</div>
-          </div>
+  <!-- About Us & Stats Slider -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-top-row">
+        <div>
+          <div class="eyebrow-red">ABOUT US</div>
+          <h2 class="about-heading">
+            CREATIVE SPACE<br />
+            FOR BOLD MINDS
+          </h2>
         </div>
 
-        <div class="about-note">
-          <h3>Hi, I’m Rana Ahmed &#128075;</h3>
+        <div class="about-side-copy">
           <p>
-            Owner &amp; CEO at Pixel, balancing studies with hands-on graphic design and printing press work in Mymensingh. Every project gets careful attention from initial sketch to final print—so your brand looks intentional both on screen and in hand.
+            Our agency delivers innovative design and digital strategies, empowering brands to engage audiences, inspire trust, and achieve success.
           </p>
+          <a href="#services" class="discover-link">
+            <span>DISCOVER MORE</span>
+            <span>&#8594;</span>
+          </a>
         </div>
+      </div>
 
-        <div class="facts-card">
-          <div class="fact-row">
-            <span class="fact-label">Based in</span>
-            <span class="fact-val">Mymensingh &rsaquo;</span>
+      <div class="stats-showcase">
+        <div class="stats-visual-box" id="statVisualContainer"></div>
+
+        <div class="stats-info-panel">
+          <div>
+            <div class="stat-big-num" id="statNumber">25+</div>
+            <div class="stat-big-label" id="statLabel">YEARS OF EXPERIENCE</div>
+            <p class="stat-desc" id="statDesc">
+              Delivering trusted solutions through expertise and proven dedication.
+            </p>
           </div>
-          <div class="fact-row">
-            <span class="fact-label">Address</span>
-            <span class="fact-val">Choto Bazar &rsaquo;</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-label">Focus</span>
-            <span class="fact-val">Design &amp; Print &rsaquo;</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-label">Availability</span>
-            <span class="fact-val">Open &rsaquo;</span>
+
+          <div class="slider-controls">
+            <button type="button" class="circle-nav-btn" id="prevStatBtn">&#8592;</button>
+            <button type="button" class="circle-nav-btn active" id="nextStatBtn">&#8594;</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section-block" id="services">
+  <!-- Dark Services Section -->
+  <section class="dark-services-section" id="services">
     <div class="container">
-      <div class="section-title-wrap">
-        <span class="script-accent">pick a note, any note</span>
-        <h2>Services</h2>
+      <div class="dark-top-bar">
+        <div>
+          <div class="eyebrow-red">OUR SERVICES</div>
+          <h2 class="dark-section-title">CREATIVE SOLUTIONS</h2>
+        </div>
+        <a href="#portfolio" class="view-all-white">
+          <span>VIEW ALL SERVICES</span>
+          <span>&#8594;</span>
+        </a>
       </div>
 
-      <div class="services-grid">
-        <div class="service-note s-yellow">
-          <div>
-            <h3>Logo &amp; Brand</h3>
-            <p>Distinct logos, color systems, and visual identity ready for print and digital.</p>
+      <div class="services-cards-grid" id="servicesGrid">
+        <div class="service-card active">
+          <div class="service-card-bg" style="background:linear-gradient(160deg,#dc2626,#450a0a);"></div>
+          <div class="service-card-content">
+            <div>
+              <div class="service-card-head">
+                <h3>ART<br />DIRECTION</h3>
+                <span class="service-num">01</span>
+              </div>
+              <p>Shaping bold visual concepts that give every campaign a striking look.</p>
+            </div>
+            <div class="service-card-foot">
+              <span class="cube-icon">&#9635;</span>
+              <a href="#quote" class="view-more-red-btn">VIEW MORE &#8594;</a>
+            </div>
           </div>
-          <div class="service-price">custom quote</div>
         </div>
 
-        <div class="service-note s-blue">
-          <div>
-            <h3>Cards &amp; Flyers</h3>
-            <p>Business cards, brochures, flyers, and promotional print pieces with clean typography.</p>
+        <div class="service-card">
+          <div class="service-card-bg" style="background:linear-gradient(160deg,#1d4ed8,#09090b);"></div>
+          <div class="service-card-content">
+            <div>
+              <div class="service-card-head">
+                <h3>BRANDING<br />DESIGN</h3>
+                <span class="service-num">02</span>
+              </div>
+              <p>Building strong brand identity through creative, memorable visual solutions.</p>
+            </div>
+            <div class="service-card-foot">
+              <span class="cube-icon">&#9635;</span>
+              <a href="#quote" class="view-more-red-btn">VIEW MORE &#8594;</a>
+            </div>
           </div>
-          <div class="service-price">fast turnaround</div>
         </div>
 
-        <div class="service-note s-pink">
-          <div>
-            <h3>Banners &amp; Signs</h3>
-            <p>Eye-catching banners, posters, and shop displays tailored for local visibility.</p>
+        <div class="service-card">
+          <div class="service-card-bg" style="background:linear-gradient(160deg,#991b1b,#18181b);"></div>
+          <div class="service-card-content">
+            <div>
+              <div class="service-card-head">
+                <h3>STUDIO<br />PHOTOGRAPHY</h3>
+                <span class="service-num">03</span>
+              </div>
+              <p>Capturing striking studio portraits and product shots with a story.</p>
+            </div>
+            <div class="service-card-foot">
+              <span class="cube-icon">&#9635;</span>
+              <a href="#quote" class="view-more-red-btn">VIEW MORE &#8594;</a>
+            </div>
           </div>
-          <div class="service-price">any size</div>
         </div>
 
-        <div class="service-note s-green">
-          <div>
-            <h3>Custom Print</h3>
-            <p>Memo pads, envelopes, packaging elements, and everyday office printing.</p>
+        <div class="service-card">
+          <div class="service-card-bg" style="background:linear-gradient(160deg,#7f1d1d,#09090b);"></div>
+          <div class="service-card-content">
+            <div>
+              <div class="service-card-head">
+                <h3>MOTION<br />DESIGN</h3>
+                <span class="service-num">04</span>
+              </div>
+              <p>Crafting 3D visuals and motion that bring ideas to life.</p>
+            </div>
+            <div class="service-card-foot">
+              <span class="cube-icon">&#9635;</span>
+              <a href="#quote" class="view-more-red-btn">VIEW MORE &#8594;</a>
+            </div>
           </div>
-          <div class="service-price">bulk &amp; single</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section-block" id="faq">
+  <!-- Why Choose Us -->
+  <section class="why-section">
     <div class="container">
-      <div class="section-title-wrap">
-        <span class="script-accent">you were going to ask anyway</span>
-        <h2>Fair questions</h2>
+      <div class="why-top">
+        <div>
+          <div class="eyebrow-red">WHY CHOOSE US</div>
+          <h2 class="why-heading">
+            DESIGN POWERED BY<br />
+            USER EXPERIENCE
+          </h2>
+        </div>
+
+        <div class="about-side-copy">
+          <p>
+            We deliver innovative digital solutions, merging creativity and strategy to empower brands, and inspire meaningful global impact
+          </p>
+          <a href="#quote" class="discover-link">
+            <span>JOIN US NOW</span>
+            <span>&#8594;</span>
+          </a>
+        </div>
       </div>
 
-      <div class="chat-wrap">
-        <div class="bubble-row ask">
-          <div class="bubble-q">How do I place a print or design order?</div>
-        </div>
-        <div class="bubble-row reply">
-          <div class="bubble-avatar">R</div>
-          <div class="bubble-a">Call or message on WhatsApp with your size, quantity, and design file—or tell us if you need design help from scratch.</div>
+      <div class="why-columns">
+        <div class="why-box-light">
+          <div>
+            <h3>OUR MISSION</h3>
+            <p>
+              We design creative digital solutions that empower brands, connect audiences, and inspire growth through innovation.
+            </p>
+          </div>
+          <div>
+            <div class="ninety-nine-num" style="font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;color:#52525b;font-weight:500;margin-bottom:8px;">
+              Join over 75k other users
+            </div>
+            <div class="avatar-strip">
+              <span class="avatar-mini-circle">A</span>
+              <span class="avatar-mini-circle">M</span>
+              <span class="avatar-mini-circle">S</span>
+              <span class="avatar-mini-circle">K</span>
+              <button type="button" class="avatar-plus-btn">+</button>
+            </div>
+          </div>
         </div>
 
-        <div class="bubble-row ask">
-          <div class="bubble-q">Where is Pixel located in Mymensingh?</div>
-        </div>
-        <div class="bubble-row reply">
-          <div class="bubble-avatar">R</div>
-          <div class="bubble-a">13, GKMC Saha Rd (Choto Bazar), Mymensingh, Bangladesh, 2200.</div>
+        <div class="why-box-light">
+          <div>
+            <div class="ninety-nine-num">99%</div>
+            <div class="ninety-nine-sub">Complete projects</div>
+          </div>
+          <div style="margin-top:36px;">
+            <h3>OUR VISION</h3>
+            <p>
+              We create meaningful experiences where creativity and technology connect people and inspire change.
+            </p>
+          </div>
         </div>
 
-        <div class="bubble-row ask">
-          <div class="bubble-q">What if I only have a rough idea?</div>
-        </div>
-        <div class="bubble-row reply">
-          <div class="bubble-avatar">R</div>
-          <div class="bubble-a">That works great. Share a quick note or reference and we’ll shape it into a clean layout before printing.</div>
+        <div class="why-team-photo-card">
+          <svg viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+            <rect width="460" height="340" fill="#3f3f46" />
+            <circle cx="145" cy="120" r="32" fill="#d6a37a" />
+            <path d="M95 250 C105 180 185 180 195 250 Z" fill="#18181b" />
+            <circle cx="245" cy="135" r="30" fill="#8d5524" />
+            <path d="M200 250 C210 190 280 190 290 250 Z" fill="#52525b" />
+            <circle cx="335" cy="125" r="28" fill="#e5b899" />
+            <path d="M295 250 C305 185 370 185 380 250 Z" fill="#71717a" />
+          </svg>
+          <div class="why-overlay-box">
+            <h4>START YOUR PROJECT TODAY!</h4>
+            <a href="#quote" class="get-started-btn">
+              <span>GET IN TOUCH</span>
+              <span>&#8594;</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="closing-cta" id="contact">
-    <h2>
-      got a messy idea?<br />
-      <span class="blue-italic" style="color:var(--blue);font-style:italic;">perfect. bring it.</span>
-    </h2>
-    <a href="mailto:info@pixel.com.bd" class="email-pill">
-      <span>info@pixel.com.bd</span>
-      <span>&#8599;</span>
-    </a>
+  <!-- Build Your Brand Strip -->
+  <div class="build-banner">
+    <div class="build-banner-track">
+      BUILD YOUR BRAND TODAY &bull; BUILD YOUR BRAND TODAY
+    </div>
+  </div>
+
+  <!-- Dark Portfolio Section -->
+  <section class="dark-portfolio-section" id="portfolio">
+    <div class="container">
+      <div class="dark-top-bar">
+        <div>
+          <div class="eyebrow-red">OUR PORTFOLIO</div>
+          <h2 class="dark-section-title">CREATIVE PORTFOLIO</h2>
+        </div>
+        <div>
+          <p style="font-size:12px;color:#a1a1aa;max-width:250px;margin-bottom:14px;">
+            Showcasing innovative projects that blend creativity, strategy, and technology to highlight brand identity.
+          </p>
+          <a href="#quote" class="view-all-white">
+            <span>VIEW ALL PROJECTS</span>
+            <span>&#8594;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="portfolio-row-item active">
+        <div class="portfolio-idx">01</div>
+        <div class="portfolio-title-wrap">
+          <div class="portfolio-thumb-preview" style="background:#991b1b;"></div>
+          <span class="portfolio-row-title">BOLD CREATIVE WORKS</span>
+          <span class="portfolio-arrow-badge">&#8594;</span>
+        </div>
+        <div class="portfolio-meta-right">
+          <span class="pill-outline-dark">Art Direction</span>
+          <span class="pill-outline-dark">2025</span>
+        </div>
+      </div>
+
+      <div class="portfolio-row-item">
+        <div class="portfolio-idx">02</div>
+        <div class="portfolio-title-wrap">
+          <div class="portfolio-thumb-preview" style="background:#27272a;"></div>
+          <span class="portfolio-row-title">DIGITAL ART SPACE</span>
+          <span class="portfolio-arrow-badge">&#8594;</span>
+        </div>
+        <div class="portfolio-meta-right">
+          <span class="pill-outline-dark">3D &amp; Motion Design</span>
+          <span class="pill-outline-dark">2025</span>
+        </div>
+      </div>
+
+      <div class="portfolio-row-item">
+        <div class="portfolio-idx">03</div>
+        <div class="portfolio-title-wrap">
+          <div class="portfolio-thumb-preview" style="background:#b45309;"></div>
+          <span class="portfolio-row-title">INSPIRE DESIGN LAB</span>
+          <span class="portfolio-arrow-badge">&#8594;</span>
+        </div>
+        <div class="portfolio-meta-right">
+          <span class="pill-outline-dark">Studio Photography</span>
+          <span class="pill-outline-dark">2025</span>
+        </div>
+      </div>
+
+      <div class="portfolio-row-item">
+        <div class="portfolio-idx">04</div>
+        <div class="portfolio-title-wrap">
+          <div class="portfolio-thumb-preview" style="background:#7f1d1d;"></div>
+          <span class="portfolio-row-title">BRIGHT CREATIVE HUB</span>
+          <span class="portfolio-arrow-badge">&#8594;</span>
+        </div>
+        <div class="portfolio-meta-right">
+          <span class="pill-outline-dark">Branding Design</span>
+          <span class="pill-outline-dark">2024</span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <footer>
-    <div>&copy; 2026 Pixel &bull; 13, GKMC Saha Rd (Choto Bazar), Mymensingh</div>
-    <div class="footer-links">
-      <a href="tel:+8801711139289">+880 1711-139289</a>
-      <span>&bull;</span>
-      <a href="https://pixel.com.bd">pixel.com.bd</a>
+  <!-- Awards Section -->
+  <section class="awards-section">
+    <div class="container">
+      <div class="why-top">
+        <div>
+          <div class="eyebrow-red">OUR AWARDS</div>
+          <h2 class="why-heading">
+            HONORED WITH GLOBAL<br />
+            DESIGN AWARDS
+          </h2>
+        </div>
+        <div class="award-stamp">
+          <span>AWARD-WINNING</span>
+          <span class="heart-mark">&#10084;</span>
+          <span>DESIGNER SINCE 2020</span>
+        </div>
+      </div>
+
+      <div class="awards-layout">
+        <div class="award-portrait-box">
+          <svg viewBox="0 0 420 460" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+            <rect width="420" height="460" fill="#a7f3d0" />
+            <circle cx="210" cy="210" r="74" fill="#451a03" />
+            <path d="M120 460 C130 330 290 330 300 460 Z" fill="#1e293b" />
+            <!-- Headphones -->
+            <path d="M132 215 C132 120 288 120 288 215" fill="none" stroke="#18181b" stroke-width="14" />
+            <rect x="118" y="185" width="24" height="58" rx="10" fill="#dc2626" />
+            <rect x="278" y="185" width="24" height="58" rx="10" fill="#dc2626" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="award-row">
+            <span class="award-name">BEST DESIGNER AWARDS</span>
+            <span class="award-badge-hover">&#9733;</span>
+            <span class="award-year">2025</span>
+          </div>
+          <div class="award-row">
+            <span class="award-name">PEAKY UI DESIGNER</span>
+            <span class="award-badge-hover">g</span>
+            <span class="award-year">2024</span>
+          </div>
+          <div class="award-row">
+            <span class="award-name">CREATE RV UX</span>
+            <span class="award-badge-hover">&#9670;</span>
+            <span class="award-year">2023</span>
+          </div>
+          <div class="award-row">
+            <span class="award-name">BEST WEBSITE PICK</span>
+            <span class="award-badge-hover">&#10084;</span>
+            <span class="award-year">2022</span>
+          </div>
+          <div class="award-row">
+            <span class="award-name">NEVSON UI &amp; DESIGNER</span>
+            <span class="award-badge-hover">&times;</span>
+            <span class="award-year">2021</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="dark-top-bar">
+        <div>
+          <div class="eyebrow-red">OUR TESTIMONIALS</div>
+          <h2 class="dark-section-title">TRUSTED REVIEWS</h2>
+        </div>
+        <a href="#quote" class="view-all-white">
+          <span>JOIN US NOW</span>
+          <span>&#8594;</span>
+        </a>
+      </div>
+
+      <div class="review-stage">
+        <div class="review-photo-frame" id="reviewVisualBox">
+          <div class="review-nav-pair">
+            <button type="button" class="circle-nav-btn" id="prevReviewBtn">&#8592;</button>
+            <button type="button" class="circle-nav-btn active" id="nextReviewBtn">&#8594;</button>
+          </div>
+        </div>
+
+        <div class="review-quote-card">
+          <div>
+            <div class="stars-red">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div style="font-size:12px;font-weight:700;color:#52525b;margin-bottom:10px;" id="reviewBrand">LightBode</div>
+            <div class="review-quote-text" id="reviewQuote">
+              “THE TEAM EXCEEDED EXPECTATIONS BY DELIVERING A STUNNING WEBSITE DESIGN. THEIR CREATIVITY, ATTENTION TO DETAIL.”
+            </div>
+          </div>
+          <div class="reviewer-meta">
+            <strong id="reviewerName">Sarah Mandella</strong>
+            <span id="reviewerRole">Co-founder</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section" id="team">
+    <div class="container">
+      <div class="why-top">
+        <div>
+          <div class="eyebrow-red">PROFESSIONAL TEAM</div>
+          <h2 class="why-heading">
+            CREATIVE EXPERTS<br />
+            FOCUSED ON GROWTH
+          </h2>
+        </div>
+        <div class="about-side-copy">
+          <p>
+            We collaborate with forward-thinking brands to build lasting creative impact.
+          </p>
+          <a href="#quote" class="discover-link">
+            <span>MEET OUR TEAM</span>
+            <span>&#8594;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-img-wrap">
+            <svg viewBox="0 0 300 348" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+              <rect width="300" height="348" fill="#e4e4e7" />
+              <circle cx="150" cy="145" r="46" fill="#d4a373" />
+              <path d="M80 348 C90 240 210 240 220 348 Z" fill="#18181b" />
+            </svg>
+            <div class="team-social-bar">
+              <a href="#quote">f</a>
+              <a href="#quote">&times;</a>
+              <a href="#quote">in</a>
+              <a href="#quote">&#9678;</a>
+            </div>
+          </div>
+          <div class="team-name">ESTHER CABALLERO</div>
+          <div class="team-role">Frontend Developer</div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-img-wrap">
+            <svg viewBox="0 0 300 348" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+              <rect width="300" height="348" fill="#f4f4f5" />
+              <circle cx="150" cy="140" r="44" fill="#e0ac69" />
+              <path d="M85 348 C95 235 205 235 215 348 Z" fill="#92400e" />
+            </svg>
+            <div class="team-social-bar">
+              <a href="#quote">f</a>
+              <a href="#quote">&times;</a>
+              <a href="#quote">in</a>
+              <a href="#quote">&#9678;</a>
+            </div>
+          </div>
+          <div class="team-name">SARAH MANDELLA</div>
+          <div class="team-role">UX Researcher</div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-img-wrap">
+            <svg viewBox="0 0 300 348" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+              <rect width="300" height="348" fill="#e4e4e7" />
+              <circle cx="150" cy="145" r="45" fill="#e5b899" />
+              <path d="M82 348 C92 238 208 238 218 348 Z" fill="#fafafa" />
+            </svg>
+            <div class="team-social-bar">
+              <a href="#quote">f</a>
+              <a href="#quote">&times;</a>
+              <a href="#quote">in</a>
+              <a href="#quote">&#9678;</a>
+            </div>
+          </div>
+          <div class="team-name">JOSE GIBBONS</div>
+          <div class="team-role">Engineering Manager</div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-img-wrap">
+            <svg viewBox="0 0 300 348" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+              <rect width="300" height="348" fill="#f4f4f5" />
+              <circle cx="150" cy="142" r="45" fill="#d4a373" />
+              <path d="M82 348 C92 238 208 238 218 348 Z" fill="#ffffff" />
+            </svg>
+            <div class="team-social-bar">
+              <a href="#quote">f</a>
+              <a href="#quote">&times;</a>
+              <a href="#quote">in</a>
+              <a href="#quote">&#9678;</a>
+            </div>
+          </div>
+          <div class="team-name">KEVIN FERNANDEZ</div>
+          <div class="team-role">Lead Developer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Request a Quote Section -->
+  <section class="quote-section" id="quote">
+    <div class="container">
+      <div class="quote-giant-bg">REQUEST A QUOTE</div>
+
+      <div class="quote-banner-box">
+        <div>
+          <h2 class="quote-left-title">
+            LET’S WORK<br />
+            TOGETHER.
+          </h2>
+          <div class="support-row-bottom">
+            <div>
+              <div style="color:#d4d4d8;font-size:11px;">24/7 Support</div>
+              <strong>+(680) 423-4566</strong>
+            </div>
+            <div>
+              <div style="color:#d4d4d8;font-size:11px;">Chat Support</div>
+              <strong>START LIVE CHAT</strong>
+            </div>
+          </div>
+        </div>
+
+        <form class="quote-form-card" id="quoteForm">
+          <h3>READY TO START YOUR PROJECT?</h3>
+          <p>Let’s collaborate to transform your ideas into powerful digital solutions that drive success.</p>
+          <div class="form-field">
+            <label for="qName">Name*</label>
+            <input id="qName" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-field">
+            <label for="qEmail">Email Address*</label>
+            <input id="qEmail" type="email" placeholder="hello@cramez.com" required />
+          </div>
+          <div class="form-field">
+            <label for="qSubject">Subject</label>
+            <input id="qSubject" type="text" placeholder="Project inquiry" />
+          </div>
+          <div class="form-field">
+            <label for="qMsg">Message</label>
+            <textarea id="qMsg" placeholder="Tell us about your project..."></textarea>
+          </div>
+          <button type="submit" class="submit-red-btn">SEND A MESSAGE &#8594;</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion Section -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="eyebrow-red">POPULAR QUESTIONS</div>
+      <h2 class="why-heading">
+        FIND ANSWERS TO<br />
+        COMMON QUESTIONS
+      </h2>
+
+      <div class="faq-layout">
+        <div class="faq-photo-box">
+          <svg viewBox="0 0 420 440" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+            <rect width="420" height="440" fill="#dc2626" />
+            <path d="M55 440 C65 210 140 90 250 90 C340 90 385 210 395 440 Z" fill="#ef4444" />
+            <circle cx="235" cy="215" r="56" fill="#f1c27d" />
+            <path d="M180 185 C205 130 295 135 315 200" fill="none" stroke="#991b1b" stroke-width="22" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="faq-item open">
+            <button type="button" class="faq-question-btn">
+              <span>HOW DO YOU ENSURE THE QUALITY OF YOUR DESIGNS?</span>
+              <span>&#8964;</span>
+            </button>
+            <div class="faq-answer">
+              We maintain high standards through detailed research, creative brainstorming, and multiple review stages, ensuring every design reflects precision, originality, and client satisfaction perfectly.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question-btn">
+              <span>WHAT IS INCLUDED IN YOUR BRANDING DESIGN PACKAGE?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Our branding design package includes visual identity direction, typography, color system, logo assets, and brand guidelines tailored for consistent execution.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question-btn">
+              <span>CAN YOU HELP WITH COMPLETE DIGITAL MARKETING STRATEGIES?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              Yes, we plan and execute end-to-end digital strategies across content, campaign visuals, and web experiences aligned with your brand goals.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question-btn">
+              <span>HOW DO YOU COMMUNICATE WITH CLIENTS DURING PROJECTS?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              We keep communication clear and regular through milestone check-ins, shared previews, and direct updates at every phase.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question-btn">
+              <span>WHAT INFORMATION DO YOU NEED BEFORE STARTING PROJECTS?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              We need your goals, target audience, timeline, budget, and any existing brand materials or references you like.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer-wrap">
+    <div class="container">
+      <div class="footer-brand-hero">Cramez</div>
+
+      <div class="footer-dark-box">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4>JOIN OUR NEWSLETTER</h4>
+            <p style="font-size:12px;color:#a1a1aa;">Sign up for updates on news, events, with zero spam.</p>
+            <div class="newsletter-row">
+              <input type="email" placeholder="Your email..." />
+              <button type="button">&#10148;</button>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>MAIN PAGES</h4>
+            <a href="#top">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#portfolio">Projects 1</a>
+            <a href="#portfolio">Projects 2</a>
+            <a href="#services">Services</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>INNER PAGES</h4>
+            <a href="#team">Our Team</a>
+            <a href="#services">Pricing</a>
+            <a href="#portfolio">Blog</a>
+            <a href="#quote">Contact</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>UTILITY PAGES</h4>
+            <a href="#faq">Error Page</a>
+            <a href="#faq">Style Guide</a>
+            <a href="#faq">Licenses</a>
+            <a href="#faq">Changelog</a>
+            <a href="#faq">Instructions</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+          <span>Copyright &copy; 2024 Cramez. All Rights Reserved.</span>
+          <span>Powered by Webflow &nbsp;&bull;&nbsp; Designed by Opal Templates</span>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <div class="bottom-dock" aria-label="Quick contact links">
-    <a href="#work" class="dock-btn dock-ig" title="Selected Work">&#9670;</a>
-    <a href="https://wa.me/8801711139289" target="_blank" rel="noopener" class="dock-btn dock-wa" title="WhatsApp">W</a>
-    <a href="tel:+8801711139289" class="dock-btn dock-tg" title="Call Pixel">&#9742;</a>
-    <a href="mailto:info@pixel.com.bd" class="dock-btn dock-ct" title="Email">&#9993;</a>
-  </div>
+  <script>
+    // All Pages dropdown toggle
+    const allPagesBtn = document.getElementById("allPagesToggle");
+    const allPagesMenu = document.getElementById("allPagesMenu");
+    allPagesBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      allPagesMenu.classList.toggle("open");
+    });
+    document.addEventListener("click", () => {
+      allPagesMenu.classList.remove("open");
+    });
 
+    // Video modal
+    const videoModal = document.getElementById("videoModal");
+    document.getElementById("openVideoBtn").addEventListener("click", () => {
+      videoModal.classList.add("open");
+    });
+    document.getElementById("closeVideoBtn").addEventListener("click", () => {
+      videoModal.classList.remove("open");
+    });
+
+    // Stats Slider
+    const statsData = [
+      {
+        num: "25+",
+        label: "YEARS OF EXPERIENCE",
+        desc: "Delivering trusted solutions through expertise and proven dedication.",
+        svg: `<svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="560" height="360" fill="#18181b" />
+          <polygon points="150,70 430,130 350,310 70,250" fill="#dc2626" />
+          <text x="165" y="165" fill="#ffffff" font-family="Oswald,sans-serif" font-size="24" font-weight="700" transform="rotate(12 165 165)">WE CRAFT BRANDS</text>
+          <text x="155" y="196" fill="#ffffff" font-family="Oswald,sans-serif" font-size="24" font-weight="700" transform="rotate(12 155 196)">&amp; DIGITAL EXPERIENCES</text>
+        </svg>`
+      },
+      {
+        num: "75+",
+        label: "SATISFIED CLIENTS",
+        desc: "Happy partners achieving success through trust and creativity.",
+        svg: `<svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="560" height="360" fill="#991b1b" />
+          <circle cx="240" cy="155" r="56" fill="#6d4c3d" />
+          <path d="M135 360 C150 235 330 235 345 360 Z" fill="#18181b" />
+          <rect x="172" y="128" width="136" height="36" rx="14" fill="#ffffff" />
+        </svg>`
+      },
+      {
+        num: "15K+",
+        label: "SUCCESSFUL PROJECTS",
+        desc: "Creative solutions delivered, driving growth and lasting impact.",
+        svg: `<svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg">
+          <rect width="560" height="360" fill="#e7e5e4" />
+          <rect x="95" y="65" width="170" height="230" rx="8" fill="#fafaf9" stroke="#d6d3d1" />
+          <rect x="220" y="95" width="175" height="220" rx="8" fill="#c2410c" />
+          <text x="308" y="175" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans,sans-serif" font-size="22" font-weight="800">Business Card</text>
+          <text x="308" y="202" text-anchor="middle" fill="#ffedd5" font-size="16">Mockup</text>
+        </svg>`
+      }
+    ];
+
+    let statIdx = 0;
+    const statVisualContainer = document.getElementById("statVisualContainer");
+    const statNumber = document.getElementById("statNumber");
+    const statLabel = document.getElementById("statLabel");
+    const statDesc = document.getElementById("statDesc");
+
+    function renderStat() {
+      const item = statsData[statIdx];
+      statVisualContainer.innerHTML = item.svg;
+      statNumber.textContent = item.num;
+      statLabel.textContent = item.label;
+      statDesc.textContent = item.desc;
+    }
+    renderStat();
+
+    document.getElementById("nextStatBtn").addEventListener("click", () => {
+      statIdx = (statIdx + 1) % statsData.length;
+      renderStat();
+    });
+    document.getElementById("prevStatBtn").addEventListener("click", () => {
+      statIdx = (statIdx - 1 + statsData.length) % statsData.length;
+      renderStat();
+    });
+
+    // Service card active selection
+    document.querySelectorAll(".service-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".service-card").forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+      });
+    });
+
+    // Portfolio row active selection
+    document.querySelectorAll(".portfolio-row-item").forEach((row) => {
+      row.addEventListener("click", () => {
+        document.querySelectorAll(".portfolio-row-item").forEach((r) => r.classList.remove("active"));
+        row.classList.add("active");
+      });
+    });
+
+    // Reviews slider
+    const reviews = [
+      {
+        brand: "LightBode",
+        quote: "“THE TEAM EXCEEDED EXPECTATIONS BY DELIVERING A STUNNING WEBSITE DESIGN. THEIR CREATIVITY, ATTENTION TO DETAIL.”",
+        name: "Sarah Mandella",
+        role: "Co-founder",
+        svg: `<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+          <rect width="640" height="380" fill="#dc2626" />
+          <circle cx="320" cy="175" r="78" fill="#581c87" />
+          <path d="M180 380 C205 255 435 255 460 380 Z" fill="#1e1b4b" />
+          <rect x="265" y="135" width="125" height="62" rx="14" fill="#c084fc" />
+        </svg>`
+      },
+      {
+        brand: "BorkoFi",
+        quote: "“PROFESSIONAL, CREATIVE, AND RELIABLE. THEY TOOK OUR IDEAS SERIOUSLY, TRANSFORMED THEM INTO EFFECTIVE STRATEGIES.”",
+        name: "Michael Carter",
+        role: "Project Manager",
+        svg: `<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+          <rect width="640" height="380" fill="#18181b" />
+          <circle cx="320" cy="175" r="74" fill="#c2410c" />
+          <path d="M190 380 C215 260 425 260 450 380 Z" fill="#27272a" />
+          <rect x="262" y="152" width="116" height="32" rx="10" fill="#fb923c" />
+        </svg>`
+      },
+      {
+        brand: "Lumious",
+        quote: "“THEY COMBINED STRATEGY, DESIGN, AND INNOVATION SEAMLESSLY. OUR WEBSITE IS NOW FASTER, MORE ENGAGING.”",
+        name: "Raymond Navas",
+        role: "Lead Designer",
+        svg: `<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+          <rect width="640" height="380" fill="#b91c1c" />
+          <rect x="225" y="55" width="190" height="270" rx="26" fill="#09090b" stroke="#f4f4f5" stroke-width="5" />
+          <rect x="242" y="75" width="156" height="230" rx="16" fill="#fb923c" />
+          <text x="320" y="175" text-anchor="middle" fill="#18181b" font-family="Oswald,sans-serif" font-size="38" font-weight="700">MCKP</text>
+        </svg>`
+      }
+    ];
+
+    let revIdx = 0;
+    const reviewVisualBox = document.getElementById("reviewVisualBox");
+    const reviewBrand = document.getElementById("reviewBrand");
+    const reviewQuote = document.getElementById("reviewQuote");
+    const reviewerName = document.getElementById("reviewerName");
+    const reviewerRole = document.getElementById("reviewerRole");
+
+    function renderReview() {
+      const r = reviews[revIdx];
+      const navHtml = reviewVisualBox.querySelector(".review-nav-pair").outerHTML;
+      reviewVisualBox.innerHTML = r.svg + navHtml;
+      reviewBrand.textContent = r.brand;
+      reviewQuote.textContent = r.quote;
+      reviewerName.textContent = r.name;
+      reviewerRole.textContent = r.role;
+      bindReviewBtns();
+    }
+
+    function bindReviewBtns() {
+      document.getElementById("nextReviewBtn").addEventListener("click", () => {
+        revIdx = (revIdx + 1) % reviews.length;
+        renderReview();
+      });
+      document.getElementById("prevReviewBtn").addEventListener("click", () => {
+        revIdx = (revIdx - 1 + reviews.length) % reviews.length;
+        renderReview();
+      });
+    }
+    renderReview();
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-question-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        item.classList.toggle("open");
+        const sign = btn.querySelector("span:last-child");
+        sign.textContent = item.classList.contains("open") ? "⌄" : "+";
+      });
+    });
+
+    // Form submit feedback
+    document.getElementById("quoteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Message received.");
+      e.target.reset();
+    });
+  </script>
 </body>
 </html>
