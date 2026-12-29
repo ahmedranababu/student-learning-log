@@ -1,212 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Name — Product Designer</title>
-  <meta name="description" content="Product designer creating human-centred websites and mobile apps with clarity and purpose.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pixel.com.bd - Portfolio</title>
+  <meta name="description" content="Brands, apps and websites design portfolio.">
+
+  <!-- Google Fonts (ভারী base64 ফন্টের বদলে পরিষ্কার লিংক) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Inter+Display:wght@500;700;800&display=swap" rel="stylesheet">
+
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      color: #18181b;
-      background-color: #ffffff;
+      background-color: #f7f6f2;
+      color: #111111;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      line-height: 1.5;
+      padding: 20px;
     }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    header {
-      padding: 28px 0;
-      border-bottom: 1px solid #e4e4e7;
-    }
-
+    /* Navbar */
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto 40px auto;
+      padding: 12px 20px;
+      background: #ffffff;
+      border-radius: 999px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
     }
-
-    .logo {
-      font-weight: 700;
-      font-size: 1.125rem;
-      color: #18181b;
-      text-decoration: none;
-    }
-
-    .nav-links {
+    .nav-brand {
       display: flex;
-      gap: 24px;
-      list-style: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .nav-logo {
+      height: 28px;
+      width: auto;
+      object-fit: contain;
     }
 
-    .nav-links a {
-      color: #3f3f46;
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
-
-    .nav-links a:hover {
-      color: #000000;
-    }
-
+    /* Hero Section */
     .hero {
-      padding: 80px 0 64px;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      padding: 20px 0 60px;
     }
-
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      font-size: 1.15rem;
-      color: #52525b;
-      max-width: 640px;
-      margin-bottom: 32px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      background-color: #18181b;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 500;
-    }
-
-    .btn:hover {
-      background-color: #27272a;
-    }
-
-    .section {
-      padding: 64px 0;
-      border-top: 1px solid #e4e4e7;
-    }
-
-    .section-title {
-      font-size: 1.5rem;
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      padding: 8px 16px 8px 8px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
       margin-bottom: 28px;
+      text-align: left;
+    }
+    .badge-avatar {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .badge-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .badge-status {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 10px;
+      height: 10px;
+      background: #22c55e;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+    }
+    .t-label { font-weight: 600; font-size: 14px; color: #111; }
+    .c-ink-55 { color: rgba(17,17,17,0.55); font-size: 13px; }
+    .c-ink-35 { color: rgba(17,17,17,0.35); font-size: 12px; }
+
+    .hero-title {
+      font-family: 'Inter Display', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+    .hero-title-hand {
+      color: #2563eb;
+      font-style: italic;
+    }
+    .hero-sub {
+      max-width: 600px;
+      margin: 0 auto 48px auto;
+      font-size: 16px;
+      color: rgba(17,17,17,0.65);
     }
 
-    .grid {
+    /* Shelf / Cards */
+    .shelf {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
+      gap: 20px;
+      text-align: left;
+      margin-top: 20px;
     }
-
-    .card {
-      border: 1px solid #e4e4e7;
-      border-radius: 12px;
-      padding: 24px;
-      background: #fafafa;
+    .hours-card, .msg-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.05);
     }
-
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: #52525b;
-      font-size: 0.95rem;
-    }
-
-    footer {
-      padding: 40px 0;
-      border-top: 1px solid #e4e4e7;
-      color: #71717a;
-      font-size: 0.9rem;
+    .hours-row {
       display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(0,0,0,0.1);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .t-numeral { font-weight: 700; font-size: 18px; }
+    .switch {
+      width: 38px;
+      height: 22px;
+      background: #22c55e;
+      border-radius: 999px;
+      position: relative;
+    }
+    .switch.is-off { background: #d4d4d8; }
+    .switch-knob {
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      right: 3px;
+    }
+    .switch-knob.is-off { right: auto; left: 3px; }
+
+    .msg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
     }
 
-    footer a {
-      color: #3f3f46;
-      text-decoration: none;
-      margin-left: 16px;
+    /* Tracker */
+    .tracker {
+      background: #111827;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .tracker-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+    }
+    .tracker-chip {
+      background: rgba(59,130,246,0.2);
+      color: #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Pills */
+    .pills {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    /* Sticky notes */
+    .sticky-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .sticky {
+      background: #fef08a;
+      padding: 14px 20px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    /* Work Section */
+    .section.is-work {
+      max-width: 1100px;
+      margin: 40px auto;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .t-hand-kicker { color: #2563eb; font-weight: 600; font-size: 14px; }
+    .t-h1 { font-family: 'Inter Display', sans-serif; font-size: 2rem; font-weight: 800; }
+    .work-card {
+      display: block;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      max-width: 360px;
+      margin: 0 auto;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#" class="logo">Your Name</a>
-      <ul class="nav-links">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+
+  <!-- Navigation: Portfolio বাদ দিয়ে logo.png বসানো হয়েছে -->
+  <nav class="nav">
+    <a href="#" class="nav-brand">
+      <img src="logo.png" alt="Logo" class="nav-logo">
+      <span>✦ 2026</span>
+    </a>
+    <a href="#work" class="t-label">Work</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <!-- Badge: Mira Kim এর পাশে me.jpg বসানো হয়েছে -->
+      <div class="badge">
+        <div class="badge-avatar">
+          <img src="me.jpg" alt="Mira Kim, product designer" class="badge-img">
+          <div class="badge-status"></div>
+        </div>
+        <div>
+          <p class="t-label">Mira Kim</p>
+          <p class="c-ink-55">✦ product designer</p>
+        </div>
+      </div>
+
+      <h1 class="hero-title">We think in markers,<br><span class="hero-title-hand">ship in pixels.</span></h1>
+      <p class="hero-sub">I design brands, apps and websites for people who like things tidy.<br>Eight years in, still excited by a good empty state.</p>
+
+      <div class="shelf">
+        <!-- Working hours card -->
+        <div class="hours-card">
+          <p class="c-ink-35" style="margin-bottom: 10px;">Working hours</p>
+          <div class="hours-row">
+            <div>
+              <p class="t-numeral">9:00</p>
+              <p class="c-ink-35">deep work, door closed</p>
+            </div>
+            <div class="switch"><div class="switch-knob"></div></div>
+          </div>
+          <div class="hours-row">
+            <div>
+              <p class="t-numeral">14:00</p>
+              <p class="c-ink-35">calls and reviews</p>
+            </div>
+            <div class="switch"><div class="switch-knob"></div></div>
+          </div>
+          <div class="hours-row">
+            <div>
+              <p class="t-numeral">23:00</p>
+              <p class="c-ink-35">definitely not working</p>
+            </div>
+            <div class="switch is-off"><div class="switch-knob is-off"></div></div>
+          </div>
+        </div>
+
+        <!-- Client message card -->
+        <div class="msg-card">
+          <div class="msg-head">
+            <p class="c-ink-35">Client Messages</p>
+            <p class="c-ink-35">now</p>
+          </div>
+          <p class="t-label" style="margin-bottom: 6px;">Tom, Founder at Loop</p>
+          <p class="c-ink-55">“Mira redesigned our onboarding and churn dropped by a third. Hire her before we book everything.”</p>
+        </div>
+
+        <!-- Tracker card -->
+        <div class="tracker">
+          <p style="font-size: 12px; color: rgba(255,255,255,0.5);">Project Loop 2.0</p>
+          <h3 style="margin: 6px 0 14px 0;">The redesign is taking shape</h3>
+          <p style="font-size: 13px; color: rgba(255,255,255,0.75);">Explore ✓ → Design ✓ → Launch</p>
+          <div class="tracker-foot">
+            <span class="tracker-chip">Next review Friday</span>
+            <span>Week 6 of 8</span>
+          </div>
+        </div>
+
+        <!-- Services pills -->
+        <div class="pills">
+          <div class="pill">
+            <p class="t-label">Product design</p>
+            <p class="c-ink-35">···</p>
+          </div>
+          <div class="pill">
+            <div>
+              <p class="t-label">Brand identity</p>
+              <p class="c-ink-35">and systems</p>
+            </div>
+            <p class="c-ink-35">···</p>
+          </div>
+          <div class="pill">
+            <div>
+              <p class="t-label">Websites</p>
+              <p class="c-ink-35">Webflow, code</p>
+            </div>
+            <p class="c-ink-35">···</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky notes -->
+      <div class="sticky-wrap">
+        <div class="sticky" style="transform: rotate(-3deg);">strategy before pretty</div>
+        <div class="sticky" style="transform: rotate(2.5deg);">less, but better</div>
+        <div class="sticky" style="transform: rotate(-2deg);">ship it friday!</div>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <h1>Product designer crafting clear, purposeful digital experiences.</h1>
-        <p>
-          I design websites, design systems, and mobile applications focused on usability,
-          clean visual hierarchy, and measurable impact.
-        </p>
-        <a href="#contact" class="btn">Get in touch</a>
-      </div>
-    </section>
-
-    <section id="work" class="section">
-      <div class="container">
-        <h2 class="section-title">Selected Work</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>Project One</h3>
-            <p>Web and mobile product design focused on streamlining user onboarding and daily workflows.</p>
-          </article>
-          <article class="card">
-            <h3>Project Two</h3>
-            <p>End-to-end interface design, interactive prototyping, and component consistency across platforms.</p>
-          </article>
-          <article class="card">
-            <h3>Project Three</h3>
-            <p>Responsive marketing site and conversion-focused landing experience built for clarity.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="container">
-        <h2 class="section-title">About</h2>
-        <p style="max-width: 680px; color: #3f3f46;">
-          Write a short paragraph about your background, what kind of problems you enjoy solving,
-          and the tools or process you use.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer id="contact">
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 16px;">
-      <span>© 2026 Your Name. All rights reserved.</span>
-      <div>
-        <a href="mailto:you@example.com">Email</a>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
+  <!-- Work Section -->
+  <section id="work" class="section is-work">
+    <div class="section-head">
+      <p class="t-hand-kicker">taped up for the client review</p>
+      <h2 class="t-h1">Selected work</h2>
     </div>
-  </footer>
+    <a href="#" class="work-card">
+      <h3 class="t-label" style="margin-bottom: 6px;">Ridge</h3>
+      <p class="c-ink-55">Case study image placeholder</p>
+    </a>
+  </section>
+
 </body>
 </html>
