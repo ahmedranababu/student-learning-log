@@ -23,9 +23,7 @@ document.querySelectorAll('[data-brief="open"]').forEach((btn) => {
   btn.addEventListener('click', openModal);
 });
 
-if (closeBtn) {
-  closeBtn.addEventListener('click', closeModal);
-}
+if (closeBtn) closeBtn.addEventListener('click', closeModal);
 
 if (modal) {
   modal.addEventListener('click', (e) => {
@@ -46,7 +44,7 @@ document.querySelectorAll('.hours-row .switch').forEach((sw) => {
   });
 });
 
-// Submit brief via mailto so it works on free GitHub Pages without a backend
+// Submit brief via mailto so it works on free GitHub Pages
 if (form) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -57,8 +55,36 @@ if (form) {
     const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nProject idea:\n${message}`);
     if (statusEl) statusEl.classList.add('is-visible');
     window.location.href = `mailto:info@pixel.com.bd?subject=${subject}&body=${body}`;
-    setTimeout(() => {
-      form.reset();
-    }, 800);
+    setTimeout(() => form.reset(), 800);
   });
+}
+
+// Smooth scroll-reveal animations across sections, cards, sticky notes & FAQ bubbles
+const revealTargets = document.querySelectorAll(
+  '.work-item, .about-wall, .notes-grid > *, .thread > *, .footer, .reveal-item'
+);
+
+if ('IntersectionObserver' in window) {
+  revealTargets.forEach((el, idx) => {
+    el.classList.add('reveal-item');
+    // Subtle stagger within groups
+    const delay = (idx % 4) * 70;
+    el.style.transitionDelay = `${delay}ms`;
+  });
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+  );
+
+  revealTargets.forEach((el) => observer.observe(el));
+} else {
+  revealTargets.forEach((el) => el.classList.add('is-visible'));
 }
