@@ -17,7 +17,6 @@ html {
 
 .nav-name.nav-brand,
 .nav-button {
-  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -29,14 +28,16 @@ html {
 }
 
 .nav-name.nav-brand {
-  padding: 0 18px;
-  min-width: 146px;
+  padding: 10px 16px;
+  height: auto;
+  min-width: 0;
 }
 
 .nav-button {
-  padding: 0 18px;
+  padding: 11px 20px;
   gap: 8px;
-  min-width: 146px;
+  height: auto;
+  min-width: 0;
   transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
@@ -269,13 +270,20 @@ html {
     gap: 16px;
   }
 
-  .nav-name.nav-brand,
-  .nav-button {
-    height: 40px;
+  .nav-name.nav-brand {
+    padding: 10px 16px;
+    height: auto;
     flex: 0 0 auto;
-    min-width: 138px;
+    min-width: 0;
     max-width: none;
-    padding: 0 16px;
+  }
+
+  .nav-button {
+    padding: 11px 20px;
+    height: auto;
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: none;
   }
 
   .nav-button p {
