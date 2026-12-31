@@ -66,12 +66,12 @@ html {
 }
 
 .hours-card {
-  z-index: 3;
+  z-index: 1;
   transform: rotate(-1.4deg);
 }
 
 .msg-card {
-  z-index: 2;
+  z-index: 3;
   overflow: visible;
   transform: rotate(0.8deg);
 }
@@ -307,20 +307,23 @@ html {
     gap: 18px;
   }
 
-  .hours-card,
+  .hours-card {
+    width: 236px;
+  }
+
   .msg-card {
-    width: min(300px, 100%);
+    width: 250px;
   }
 
   .tracker {
-    width: min(334px, 100%);
-    padding: 18px 16px 16px;
+    width: 290px;
+    padding: 16px;
     transform: rotate(-0.6deg);
   }
 
   .tracker .t-h3 {
-    font-size: clamp(16px, 4.7vw, 20px);
-    line-height: 1.2;
+    font-size: 1.1875rem;
+    line-height: 1.25;
     white-space: nowrap;
   }
 
