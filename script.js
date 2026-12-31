@@ -88,3 +88,8 @@ if ('IntersectionObserver' in window) {
 } else {
   revealTargets.forEach((el) => el.classList.add('is-visible'));
 }
+
+// Auto-update year (2027, 2028, ...) everywhere marked with .auto-year
+document.querySelectorAll('.auto-year').forEach((el) => {
+  el.textContent = new Date().getFullYear();
+});
