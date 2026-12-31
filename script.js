@@ -61,7 +61,7 @@ if (form) {
 
 // Smooth scroll-reveal animations across sections, cards, sticky notes & FAQ bubbles
 const revealTargets = document.querySelectorAll(
-  '.work-item, .about-wall, .notes-grid > *, .thread > *, .footer, .reveal-item'
+  '.section-head, .work-item, .about-wall, .notes-grid > *, .thread > *, .footer, .reveal-item'
 );
 
 if ('IntersectionObserver' in window) {
