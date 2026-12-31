@@ -67,7 +67,7 @@ if (form) {
 
 // Smooth scroll-reveal animations across sections, cards, about items, sticky notes & FAQ bubbles
 const revealTargets = document.querySelectorAll(
-  '.section-head, .about-head, .work-item, .about-photo, .about-note, .settings-card, .notes-grid > *, .thread > *, .footer, .reveal-item'
+  '.section-head, .about-head, .work-item, .about-photo, .notes-grid > *, .thread > *, .footer, .reveal-item'
 );
 const aboutPin = document.querySelector('.about-pin');
 
