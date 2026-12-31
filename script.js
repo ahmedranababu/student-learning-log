@@ -1,3 +1,9 @@
+// Prevent browser from creeping downward/upward on repeated refreshes
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+window.scrollTo(0, 0);
+
 // Open & close the "Share a brief" modal
 const modal = document.getElementById('brief-modal');
 const closeBtn = document.getElementById('brief-close');
@@ -59,34 +65,42 @@ if (form) {
   });
 }
 
-// Smooth scroll-reveal animations across sections, cards, sticky notes & FAQ bubbles
+// Smooth scroll-reveal animations across sections, cards, about items, sticky notes & FAQ bubbles
 const revealTargets = document.querySelectorAll(
-  '.section-head, .work-item, .about-wall, .notes-grid > *, .thread > *, .footer, .reveal-item'
+  '.section-head, .about-head, .work-item, .about-photo, .about-note, .settings-card, .notes-grid > *, .thread > *, .footer, .reveal-item'
 );
+const aboutPin = document.querySelector('.about-pin');
 
 if ('IntersectionObserver' in window) {
-  revealTargets.forEach((el, idx) => {
+  revealTargets.forEach((el) => {
     el.classList.add('reveal-item');
-    // Subtle stagger within groups
-    const delay = (idx % 4) * 70;
-    el.style.transitionDelay = `${delay}ms`;
+    el.style.transitionDelay = '0ms';
   });
+  if (aboutPin) {
+    aboutPin.classList.add('reveal-item');
+    aboutPin.style.transitionDelay = '0ms';
+  }
 
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
+          // Keep the red pushpin moving together with the About photo
+          if (entry.target.classList.contains('about-photo') && aboutPin) {
+            aboutPin.classList.add('is-visible');
+          }
           obs.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.02, rootMargin: '0px 0px -10px 0px' }
   );
 
   revealTargets.forEach((el) => observer.observe(el));
 } else {
   revealTargets.forEach((el) => el.classList.add('is-visible'));
+  if (aboutPin) aboutPin.classList.add('is-visible');
 }
 
 // Auto-update year (2027, 2028, ...) everywhere marked with .auto-year
