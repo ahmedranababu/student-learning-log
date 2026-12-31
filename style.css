@@ -304,7 +304,7 @@ html {
 
   .shelf {
     padding-top: 28px;
-    gap: 18px;
+    gap: 20px;
   }
 
   .hours-card {
@@ -324,6 +324,7 @@ html {
   .tracker .t-h3 {
     font-size: 1.1875rem;
     line-height: 1.25;
+    letter-spacing: -0.035em;
     white-space: nowrap;
   }
 
