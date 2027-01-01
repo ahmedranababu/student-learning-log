@@ -802,3 +802,8 @@ html {
   font-weight: 600;
   color: rgba(32, 32, 32, 0.55);
 }
+
+/* Nudge right-side labels inside settings-card slightly closer to > caret */
+.settings-row .t-label.c-ink-35 {
+  margin-right: -4px;
+}
