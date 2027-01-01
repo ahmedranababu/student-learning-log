@@ -115,6 +115,7 @@ html {
   object-fit: cover;
   object-position: 46% 24%;
   transform: scale(1.38);
+  transform-origin: 46% 0%;
 }
 
 .a-avatar {
