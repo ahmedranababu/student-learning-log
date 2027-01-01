@@ -331,10 +331,6 @@ html {
     white-space: nowrap;
   }
 
-  .section.is-work {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
 
   .footer-copy {
     font-size: clamp(10px, 2.95vw, 12.5px);
