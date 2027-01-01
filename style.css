@@ -267,6 +267,12 @@ html {
    Mobile tuning (<= 767px) matching live video demo
    ===================================================== */
 @media screen and (max-width: 767px) {
+  body {
+    --space--hero-bottom: 0px;
+    --space--section: 111px;
+    --space--footer-top: 0px;
+  }
+
   .nav {
     padding: 0 16px;
     justify-content: space-between;
