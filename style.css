@@ -111,18 +111,6 @@ html {
   z-index: 2;
 }
 
-.badge-img {
-  object-fit: cover;
-  object-position: 46% 24%;
-  transform: scale(1.38);
-}
-
-.a-avatar {
-  object-fit: cover;
-  object-position: 46% 24%;
-  transform: scale(1.35);
-}
-
 .about-photo {
   object-fit: cover;
   object-position: 47.7% 22.9%;
@@ -295,16 +283,12 @@ html {
     max-width: none;
   }
 
-  .nav-button p {
-    font-size: 13px;
-  }
-
   .nav-logo {
     height: 30px;
   }
 
   .hero {
-    padding-top: 66px;
+    padding-top: 64px;
   }
 
   .hero-title {
@@ -849,4 +833,14 @@ html {
   .odo-reel {
     transition: none !important;
   }
+}
+
+/* Inter Display optical sizing via Google Fonts Inter opsz axis */
+.hero-title,
+.t-h1,
+.t-h3,
+.t-h4,
+.about-hello {
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 32;
 }
