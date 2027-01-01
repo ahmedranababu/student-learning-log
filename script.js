@@ -50,18 +50,57 @@ document.querySelectorAll('.hours-row .switch').forEach((sw) => {
   });
 });
 
-// Submit brief via mailto so it works on free GitHub Pages
+// Submit brief directly to info@pixel.com.bd via FormSubmit (free, no signup needed)
 if (form) {
-  form.addEventListener('submit', (e) => {
+  const submitBtn = form.querySelector('.brief-submit');
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = document.getElementById('brief-name').value.trim();
     const email = document.getElementById('brief-email').value.trim();
     const message = document.getElementById('brief-msg').value.trim();
-    const subject = encodeURIComponent(`Project brief from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nProject idea:\n${message}`);
-    if (statusEl) statusEl.classList.add('is-visible');
-    window.location.href = `mailto:info@pixel.com.bd?subject=${subject}&body=${body}`;
-    setTimeout(() => form.reset(), 800);
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+    if (statusEl) {
+      statusEl.classList.remove('is-visible');
+      statusEl.style.color = '';
+    }
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/info@pixel.com.bd', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `New Project Brief from ${name}`,
+          _template: 'table',
+        }),
+      });
+      if (!res.ok) throw new Error('Network response was not ok');
+      if (statusEl) {
+        statusEl.textContent = 'Thanks! Your brief has been sent directly to info@pixel.com.bd.';
+        statusEl.classList.add('is-visible');
+      }
+      form.reset();
+    } catch (err) {
+      if (statusEl) {
+        statusEl.textContent = 'Could not send right now. Please email info@pixel.com.bd directly.';
+        statusEl.style.color = '#d93025';
+        statusEl.classList.add('is-visible');
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send brief';
+      }
+    }
   });
 }
 
