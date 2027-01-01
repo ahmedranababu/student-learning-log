@@ -50,53 +50,10 @@ document.querySelectorAll('.hours-row .switch').forEach((sw) => {
   });
 });
 
-// Validate Bangladesh WhatsApp / Phone (must start with 01 and be 11 digits) & submit natively to FormSubmit
+// Let browser submit brief natively to FormSubmit (reliable on Brave & mobile, no CORS block)
 if (form) {
   const submitBtn = form.querySelector('.brief-submit');
-  const phoneInput = document.getElementById('brief-phone');
-  const phoneFull = document.getElementById('brief-phone-full');
-  const phoneWrap = document.getElementById('phone-wrap');
-  const phoneError = document.getElementById('phone-error');
-  const bdPhoneRegex = /^01\d{9}$/;
-
-  function showPhoneError(show) {
-    if (phoneWrap) phoneWrap.classList.toggle('is-invalid', show);
-    if (phoneError) phoneError.classList.toggle('is-visible', show);
-  }
-
-  if (phoneInput) {
-    phoneInput.addEventListener('input', () => {
-      const digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
-      phoneInput.value = digits;
-      // If user started typing something that cannot start with 01, warn immediately
-      if ((digits.length >= 1 && digits[0] !== '0') || (digits.length >= 2 && !digits.startsWith('01'))) {
-        showPhoneError(true);
-      } else if (bdPhoneRegex.test(digits)) {
-        showPhoneError(false);
-      } else {
-        showPhoneError(false);
-      }
-    });
-
-    phoneInput.addEventListener('blur', () => {
-      const digits = phoneInput.value.trim();
-      if (digits.length > 0 && !bdPhoneRegex.test(digits)) {
-        showPhoneError(true);
-      }
-    });
-  }
-
-  form.addEventListener('submit', (e) => {
-    if (phoneInput) {
-      const digits = phoneInput.value.trim();
-      if (!bdPhoneRegex.test(digits)) {
-        e.preventDefault();
-        showPhoneError(true);
-        phoneInput.focus();
-        return;
-      }
-      if (phoneFull) phoneFull.value = `+88${digits}`;
-    }
+  form.addEventListener('submit', () => {
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
