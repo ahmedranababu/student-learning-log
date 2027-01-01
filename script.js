@@ -50,11 +50,30 @@ document.querySelectorAll('.hours-row .switch').forEach((sw) => {
   });
 });
 
+// Auto-capitalize first letter of every word in the Name field (Title Case)
+const nameField = document.getElementById('brief-name');
+function toTitleCase(str) {
+  return str.replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+if (nameField) {
+  nameField.addEventListener('input', () => {
+    const start = nameField.selectionStart;
+    const end = nameField.selectionEnd;
+    const updated = toTitleCase(nameField.value);
+    if (updated !== nameField.value) {
+      nameField.value = updated;
+      if (start !== null && end !== null) {
+        nameField.setSelectionRange(start, end);
+      }
+    }
+  });
+}
+
 // Submit brief via mailto so it works reliably everywhere with zero DNS/server dependencies
 if (form) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = document.getElementById('brief-name').value.trim();
+    const name = toTitleCase(document.getElementById('brief-name').value.trim());
     const email = document.getElementById('brief-email').value.trim();
     const message = document.getElementById('brief-msg').value.trim();
     const subject = encodeURIComponent(`Project brief from ${name}`);
@@ -103,7 +122,60 @@ if ('IntersectionObserver' in window) {
   if (aboutPin) aboutPin.classList.add('is-visible');
 }
 
-// Auto-update year (2027, 2028, ...) everywhere marked with .auto-year
-document.querySelectorAll('.auto-year').forEach((el) => {
-  el.textContent = new Date().getFullYear();
-});
+// Auto-update year everywhere marked with .auto-year; roll navbar pill from 2022 like an odometer
+(function initAutoYear() {
+  const startYear = 2022;
+  const endYear = Math.max(startYear, new Date().getFullYear());
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.auto-year').forEach((el) => {
+    const isNavbarPill = el.closest('.nav-name') !== null;
+    if (!isNavbarPill || prefersReduced || endYear === startYear) {
+      el.textContent = endYear;
+      return;
+    }
+
+    el.setAttribute('aria-label', String(endYear));
+    el.textContent = '';
+
+    const reels = [];
+    for (let pos = 0; pos < 4; pos++) {
+      const place = Math.pow(10, 3 - pos);
+      const startVal = Math.floor(startYear / place);
+      const endVal = Math.floor(endYear / place);
+      const steps = endVal - startVal;
+      const startDigit = startVal % 10;
+
+      const col = document.createElement('span');
+      col.className = 'odo-col';
+      const reel = document.createElement('span');
+      reel.className = 'odo-reel';
+
+      for (let k = 0; k <= steps; k++) {
+        const d = document.createElement('span');
+        d.className = 'odo-digit';
+        d.textContent = String((startDigit + k) % 10);
+        reel.appendChild(d);
+      }
+
+      col.appendChild(reel);
+      el.appendChild(col);
+
+      if (steps > 0) {
+        reels.push({ reel, steps, pos });
+      }
+    }
+
+    // Trigger smooth roll after initial paint
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        reels.forEach(({ reel, steps, pos }) => {
+          const duration = pos === 3 ? 1250 : 1050;
+          const pct = (steps / (steps + 1)) * 100;
+          reel.style.transition = `transform ${duration}ms cubic-bezier(0.32, 0.72, 0, 1)`;
+          reel.style.transform = `translate3d(0, -${pct}%, 0)`;
+        });
+      }, 220);
+    });
+  });
+})();

@@ -803,3 +803,44 @@ html {
 .settings-row .t-label.c-ink-35 {
   margin-right: -4px;
 }
+
+/* Auto-capitalize each word visually in the Name field */
+#brief-name {
+  text-transform: capitalize;
+}
+
+/* Future-proof YouTube-counter style odometer year inside navbar pill */
+.nav-name .auto-year {
+  display: inline-flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.odo-col {
+  display: inline-block;
+  height: 1.2em;
+  line-height: 1.2em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.odo-reel {
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.odo-digit {
+  display: block;
+  height: 1.2em;
+  line-height: 1.2em;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odo-reel {
+    transition: none !important;
+  }
+}
