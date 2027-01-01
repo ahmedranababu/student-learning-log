@@ -50,14 +50,18 @@ document.querySelectorAll('.hours-row .switch').forEach((sw) => {
   });
 });
 
-// Let browser submit brief natively to FormSubmit (reliable on Brave & mobile, no CORS block)
+// Submit brief via mailto so it works reliably everywhere with zero DNS/server dependencies
 if (form) {
-  const submitBtn = form.querySelector('.brief-submit');
-  form.addEventListener('submit', () => {
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
-    }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('brief-name').value.trim();
+    const email = document.getElementById('brief-email').value.trim();
+    const message = document.getElementById('brief-msg').value.trim();
+    const subject = encodeURIComponent(`Project brief from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nProject idea:\n${message}`);
+    if (statusEl) statusEl.classList.add('is-visible');
+    window.location.href = `mailto:info@pixel.com.bd?subject=${subject}&body=${body}`;
+    setTimeout(() => form.reset(), 800);
   });
 }
 
