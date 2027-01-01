@@ -50,56 +50,56 @@ document.querySelectorAll('.hours-row .switch').forEach((sw) => {
   });
 });
 
-// Submit brief directly to info@pixel.com.bd via FormSubmit (free, no signup needed)
+// Validate Bangladesh WhatsApp / Phone (must start with 01 and be 11 digits) & submit natively to FormSubmit
 if (form) {
   const submitBtn = form.querySelector('.brief-submit');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const name = document.getElementById('brief-name').value.trim();
-    const email = document.getElementById('brief-email').value.trim();
-    const message = document.getElementById('brief-msg').value.trim();
+  const phoneInput = document.getElementById('brief-phone');
+  const phoneFull = document.getElementById('brief-phone-full');
+  const phoneWrap = document.getElementById('phone-wrap');
+  const phoneError = document.getElementById('phone-error');
+  const bdPhoneRegex = /^01\d{9}$/;
 
+  function showPhoneError(show) {
+    if (phoneWrap) phoneWrap.classList.toggle('is-invalid', show);
+    if (phoneError) phoneError.classList.toggle('is-visible', show);
+  }
+
+  if (phoneInput) {
+    phoneInput.addEventListener('input', () => {
+      const digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
+      phoneInput.value = digits;
+      // If user started typing something that cannot start with 01, warn immediately
+      if ((digits.length >= 1 && digits[0] !== '0') || (digits.length >= 2 && !digits.startsWith('01'))) {
+        showPhoneError(true);
+      } else if (bdPhoneRegex.test(digits)) {
+        showPhoneError(false);
+      } else {
+        showPhoneError(false);
+      }
+    });
+
+    phoneInput.addEventListener('blur', () => {
+      const digits = phoneInput.value.trim();
+      if (digits.length > 0 && !bdPhoneRegex.test(digits)) {
+        showPhoneError(true);
+      }
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    if (phoneInput) {
+      const digits = phoneInput.value.trim();
+      if (!bdPhoneRegex.test(digits)) {
+        e.preventDefault();
+        showPhoneError(true);
+        phoneInput.focus();
+        return;
+      }
+      if (phoneFull) phoneFull.value = `+88${digits}`;
+    }
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
-    }
-    if (statusEl) {
-      statusEl.classList.remove('is-visible');
-      statusEl.style.color = '';
-    }
-
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/info@pixel.com.bd', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          message,
-          _subject: `New Project Brief from ${name}`,
-          _template: 'table',
-        }),
-      });
-      if (!res.ok) throw new Error('Network response was not ok');
-      if (statusEl) {
-        statusEl.textContent = 'Thanks! Your brief has been sent directly to info@pixel.com.bd.';
-        statusEl.classList.add('is-visible');
-      }
-      form.reset();
-    } catch (err) {
-      if (statusEl) {
-        statusEl.textContent = 'Could not send right now. Please email info@pixel.com.bd directly.';
-        statusEl.style.color = '#d93025';
-        statusEl.classList.add('is-visible');
-      }
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Send brief';
-      }
     }
   });
 }
