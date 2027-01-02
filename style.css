@@ -156,35 +156,70 @@ html {
 /* =====================================================
    Hero load / refresh staggered entrance animation
    ===================================================== */
-@keyframes tapedFadeUp {
+@keyframes tapedRise20 {
   0% {
     opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.985);
+    translate: 0 20px;
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    translate: 0 0;
+  }
+}
+
+@keyframes tapedRise18 {
+  0% {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes tapedFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
   }
 }
 
 .hero .badge {
   opacity: 0;
-  animation: tapedFadeUp 0.95s cubic-bezier(0.32, 0.72, 0, 1) 0.08s forwards;
+  animation: tapedRise20 0.8s cubic-bezier(0.32, 0.72, 0, 1) 0.05s forwards;
 }
 
 .hero .hero-title {
   opacity: 0;
-  animation: tapedFadeUp 1.05s cubic-bezier(0.32, 0.72, 0, 1) 0.22s forwards;
+  animation: tapedRise20 0.9s cubic-bezier(0.32, 0.72, 0, 1) 0.15s forwards;
 }
 
 .hero .hero-sub {
   opacity: 0;
-  animation: tapedFadeUp 1.05s cubic-bezier(0.32, 0.72, 0, 1) 0.36s forwards;
+  animation: tapedRise18 0.8s cubic-bezier(0.32, 0.72, 0, 1) 0.3s forwards;
 }
 
 .hero .shelf {
   opacity: 0;
-  animation: tapedFadeUp 1.15s cubic-bezier(0.32, 0.72, 0, 1) 0.50s forwards;
+  animation: tapedRise20 0.9s cubic-bezier(0.32, 0.72, 0, 1) 0.4s forwards;
+}
+
+.hero .sticky.is-one {
+  opacity: 0;
+  animation: tapedRise18 0.8s cubic-bezier(0.32, 0.72, 0, 1) 0.55s forwards;
+}
+
+.hero .sticky.is-two {
+  opacity: 0;
+  animation: tapedRise18 0.8s cubic-bezier(0.32, 0.72, 0, 1) 0.65s forwards;
+}
+
+.hero .sticky.is-three {
+  opacity: 0;
+  animation: tapedRise18 0.8s cubic-bezier(0.32, 0.72, 0, 1) 0.75s forwards;
 }
 
 /* =====================================================
@@ -207,32 +242,35 @@ html {
    Floating multiplayer Figma cursors (Iris & Theo)
    ===================================================== */
 @keyframes floatIris {
-  0%, 100% {
+  0% {
     translate: 0 0;
   }
-  50% {
-    translate: 0 -12px;
+  100% {
+    translate: 0 -11px;
   }
 }
 
 @keyframes floatTheo {
-  0%, 100% {
+  0% {
     translate: 0 0;
   }
-  50% {
-    translate: 0 -12px;
+  100% {
+    translate: 0 -11px;
   }
 }
 
 .cursor.is-iris {
-  animation: floatIris 4.2s ease-in-out infinite;
-  will-change: translate;
+  opacity: 0;
+  animation: tapedFadeIn 0.6s ease-out 0.7s forwards,
+             floatIris 0.9s ease-in-out 1.3s infinite alternate;
+  will-change: opacity, translate;
 }
 
 .cursor.is-theo {
-  animation: floatTheo 4.8s ease-in-out infinite;
-  animation-delay: -1.8s;
-  will-change: translate;
+  opacity: 0;
+  animation: tapedFadeIn 0.6s ease-out 0.7s forwards,
+             floatTheo 1.1s ease-in-out 1.7s infinite alternate;
+  will-change: opacity, translate;
 }
 
 /* Respect reduced motion */
@@ -796,7 +834,8 @@ html {
 .nav-name .auto-year {
   display: inline-flex;
   align-items: center;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: proportional-nums;
+  letter-spacing: -0.015em;
   line-height: 1.2;
 }
 
