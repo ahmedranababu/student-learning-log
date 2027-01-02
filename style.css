@@ -75,10 +75,7 @@ html {
   object-fit: contain;
 }
 
-/* Hero title tightness matching Inter Display */
-.hero-title {
-  letter-spacing: -0.04em;
-}
+
 
 /* Ensure yellow tape stays clearly visible above layered cards */
 .hours-card,
@@ -112,8 +109,7 @@ html {
 .tracker > p.t-h3,
 .tracker .t-h3 {
   white-space: nowrap;
-  letter-spacing: -0.02em;
-}
+  }
 
 /* Better face framing for me.jpg across circular avatars & About frame */
 .badge-avatar {
@@ -311,8 +307,7 @@ html {
   }
 
   .hero-title {
-    letter-spacing: -0.03em;
-  }
+    }
 
   .shelf {
     padding-top: 28px;
@@ -336,7 +331,6 @@ html {
   .tracker .t-h3 {
     font-size: 1.1875rem;
     line-height: 1.25;
-    letter-spacing: -0.035em;
     white-space: nowrap;
   }
 
@@ -533,7 +527,6 @@ html {
   font-family: "Inter", sans-serif;
   font-size: clamp(32px, 8vw, 48px);
   font-weight: 800;
-  letter-spacing: -0.03em;
   color: #202020;
   margin: 0;
   line-height: 1.05;
@@ -653,8 +646,7 @@ html {
   font-weight: 700;
   color: #202020;
   margin: 0 0 8px;
-  letter-spacing: -0.02em;
-}
+  }
 
 .case-story-card p {
   font-family: "Be Vietnam Pro", sans-serif;
@@ -686,7 +678,6 @@ html {
   font-size: clamp(24px, 6vw, 32px);
   font-weight: 800;
   color: #202020;
-  letter-spacing: -0.03em;
   line-height: 1;
 }
 
@@ -854,15 +845,7 @@ html {
   }
 }
 
-/* Inter Display optical sizing via Google Fonts Inter opsz axis */
-.hero-title,
-.t-h1,
-.t-h3,
-.t-h4,
-.about-hello {
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 32;
-}
+
 
 /* === Original Webflow Case Study Pages (Exact Verified CSS) === */
 :root {
