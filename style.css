@@ -1438,3 +1438,21 @@ html {
 .modal-card > .t-body-s:last-child {
   margin-top: 14px;
 }
+
+/* === iPhone Liquid Glass Dock (3 icons: Instagram, WhatsApp, LinkedIn) === */
+.dock {
+  width: fit-content;
+  padding: 10px 14px;
+  gap: 11px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.30) 100%);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 18px 40px -16px rgba(30, 30, 30, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 14px rgba(255, 255, 255, 0.28);
+}
+
