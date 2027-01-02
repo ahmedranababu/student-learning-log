@@ -1442,8 +1442,8 @@ html {
 /* === iPhone Liquid Glass Dock (3 icons: Instagram, WhatsApp, LinkedIn) === */
 .dock {
   width: fit-content;
-  padding: 10px 14px;
-  gap: 11px;
+  padding: 8px 10px;
+  gap: 10px;
   border-radius: 22px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.30) 100%);
   backdrop-filter: blur(22px) saturate(185%);
