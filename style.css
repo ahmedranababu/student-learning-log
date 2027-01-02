@@ -172,16 +172,6 @@ html {
   animation: tapedFadeUp 0.95s cubic-bezier(0.32, 0.72, 0, 1) 0.08s forwards;
 }
 
-.hero .hero-title {
-  opacity: 0;
-  animation: tapedFadeUp 1.05s cubic-bezier(0.32, 0.72, 0, 1) 0.22s forwards;
-}
-
-.hero .hero-sub {
-  opacity: 0;
-  animation: tapedFadeUp 1.05s cubic-bezier(0.32, 0.72, 0, 1) 0.36s forwards;
-}
-
 .hero .shelf {
   opacity: 0;
   animation: tapedFadeUp 1.15s cubic-bezier(0.32, 0.72, 0, 1) 0.50s forwards;
@@ -384,12 +374,7 @@ html {
   background: #e5e5df;
 }
 
-.brief-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 18px;
-}
+
 
 .brief-field {
   display: flex;
@@ -1391,4 +1376,13 @@ html {
 }
 .brief-status.is-visible {
   display: block;
+}
+
+/* === Modal Polish: exact placeholder color + button/footer spacing === */
+.field::placeholder {
+  color: var(--_colors---ink--ink-35);
+  opacity: 1;
+}
+.brief-form .submit-button {
+  margin-top: 12px;
 }
