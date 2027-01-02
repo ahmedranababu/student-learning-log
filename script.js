@@ -1,9 +1,3 @@
-// Prevent browser from creeping downward/upward on repeated refreshes
-if ('scrollRestoration' in history) {
-  history.scrollRestoration = 'manual';
-}
-window.scrollTo(0, 0);
-
 // Open & close the "Share a brief" modal
 const modal = document.getElementById('brief-modal');
 const closeBtn = document.getElementById('brief-close');
