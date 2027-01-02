@@ -210,14 +210,8 @@ html {
   0%, 100% {
     translate: 0 0;
   }
-  25% {
-    translate: 18px -12px;
-  }
   50% {
-    translate: 8px 10px;
-  }
-  75% {
-    translate: -10px -4px;
+    translate: 0 -12px;
   }
 }
 
@@ -225,25 +219,19 @@ html {
   0%, 100% {
     translate: 0 0;
   }
-  25% {
-    translate: -16px 10px;
-  }
   50% {
-    translate: -6px -12px;
-  }
-  75% {
-    translate: 12px 6px;
+    translate: 0 -12px;
   }
 }
 
 .cursor.is-iris {
-  animation: floatIris 6.8s ease-in-out infinite;
+  animation: floatIris 4.2s ease-in-out infinite;
   will-change: translate;
 }
 
 .cursor.is-theo {
-  animation: floatTheo 7.4s ease-in-out infinite;
-  animation-delay: -1.6s;
+  animation: floatTheo 4.8s ease-in-out infinite;
+  animation-delay: -1.8s;
   will-change: translate;
 }
 
@@ -1244,4 +1232,163 @@ html {
   opacity: 1;
   translate: 0 0;
   scale: 1;
+}
+
+/* === Exact Original Webflow Modal & t-h2 Styles (Verified from source CSS) === */
+:root {
+  --_colors---base--hairline: #20202017;
+}
+
+.t-h2 {
+  letter-spacing: -.5px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+  font-family: var(--_typography---font--display);
+  margin: 0;
+}
+@media screen and (max-width: 991px) {
+  .t-h2 { font-size: 1.625rem; }
+}
+@media screen and (max-width: 767px) {
+  .t-h2 { font-size: 1.5rem; }
+}
+.modal {
+  z-index: 100;
+  background-color: #20202066;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  display: none;
+  position: fixed;
+  inset: 0;
+}
+.modal.is-open {
+  display: flex;
+  opacity: 1;
+}
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+}
+.modal-card {
+  grid-column-gap: 14px;
+  grid-row-gap: 14px;
+  background-color: var(--_colors---base--surface);
+  border-radius: 24px;
+  border: none;
+  flex-direction: column;
+  width: 400px;
+  max-width: 100%;
+  padding: 26px 26px 24px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -24px #1e1e1e80, inset 0 0 0 1px #20202017;
+}
+.modal-close {
+  background-color: var(--_colors---base--hairline);
+  width: 28px;
+  height: 28px;
+  color: var(--_colors---ink--ink-55);
+  cursor: pointer;
+  border: none;
+  border-radius: 100px;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  display: flex;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  text-decoration: none;
+}
+.modal-close:hover {
+  background-color: #e5e5df;
+  color: var(--_colors---ink--ink);
+}
+.brief-form {
+  grid-column-gap: 12px;
+  grid-row-gap: 12px;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  display: flex;
+}
+.brief-fields {
+  grid-column-gap: 16px;
+  grid-row-gap: 16px;
+  flex-direction: column;
+  width: 100%;
+  display: flex;
+}
+.field-label {
+  grid-column-gap: 8px;
+  grid-row-gap: 8px;
+  width: 100%;
+  font-family: var(--_typography---font--body);
+  color: var(--_colors---ink--ink-55);
+  flex-direction: column;
+  margin: 0;
+  font-size: .65625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  display: flex;
+}
+.field {
+  width: 100%;
+  height: 42px;
+  box-sizing: border-box;
+  color: var(--_colors---ink--ink);
+  font-size: .84375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  font-family: var(--_typography---font--body);
+  background-color: #2020200d;
+  border: 1px solid #8888881a;
+  border-radius: 12px;
+  margin: 0;
+  padding: 12px 14px;
+  outline: none;
+}
+.field:focus {
+  border-color: var(--_colors---accent--blue);
+  background-color: var(--_colors---base--surface);
+}
+.field.is-area {
+  resize: none;
+  height: 92px;
+}
+.submit-button {
+  background-color: var(--_colors---accent--blue);
+  width: 100%;
+  height: 44px;
+  font-family: var(--_typography---font--body);
+  color: var(--_colors---base--surface);
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  margin-top: 8px;
+  padding: 0;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 12px 24px -12px #3478f6b3;
+  transition: background-color 0.2s ease;
+}
+.submit-button:hover {
+  background-color: var(--_colors---accent--blue-deep);
+}
+.brief-status {
+  display: none;
+  font-family: var(--_typography---font--body);
+  font-size: .75rem;
+  color: #18a35a;
+  text-align: center;
+  margin: 0;
+}
+.brief-status.is-visible {
+  display: block;
 }
