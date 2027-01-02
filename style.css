@@ -172,6 +172,16 @@ html {
   animation: tapedFadeUp 0.95s cubic-bezier(0.32, 0.72, 0, 1) 0.08s forwards;
 }
 
+.hero .hero-title {
+  opacity: 0;
+  animation: tapedFadeUp 1.05s cubic-bezier(0.32, 0.72, 0, 1) 0.22s forwards;
+}
+
+.hero .hero-sub {
+  opacity: 0;
+  animation: tapedFadeUp 1.05s cubic-bezier(0.32, 0.72, 0, 1) 0.36s forwards;
+}
+
 .hero .shelf {
   opacity: 0;
   animation: tapedFadeUp 1.15s cubic-bezier(0.32, 0.72, 0, 1) 0.50s forwards;
@@ -1385,4 +1395,7 @@ html {
 }
 .brief-form .submit-button {
   margin-top: 12px;
+}
+.modal-card > .t-body-s:last-child {
+  margin-top: 14px;
 }
