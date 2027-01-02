@@ -84,42 +84,32 @@ if (form) {
   });
 }
 
-// Smooth scroll-reveal animations across sections, cards, about items, sticky notes & FAQ bubbles
+// Exact Webflow IX3 scroll-reveal animations across all 5 pages (start: "top 88%", opacity 0->1, y 24px->0, 0.8s)
 const revealTargets = document.querySelectorAll(
-  '.section-head, .about-head, .work-item, .about-photo, .notes-grid > *, .thread > *, .footer, .reveal-item'
+  '.section-head, .about-head, .work-item, .about-wall, .service-note, .q-row, .a-row, .footer, .case-head, .case-cover, .chapter, .results, .quote-row, .shot, .prev-next'
 );
-const aboutPin = document.querySelector('.about-pin');
+const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if ('IntersectionObserver' in window) {
+if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+  revealTargets.forEach((el) => el.classList.add('is-visible'));
+} else {
   revealTargets.forEach((el) => {
     el.classList.add('reveal-item');
-    el.style.transitionDelay = '0ms';
   });
-  if (aboutPin) {
-    aboutPin.classList.add('reveal-item');
-    aboutPin.style.transitionDelay = '0ms';
-  }
 
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          // Keep the red pushpin moving together with the About photo
-          if (entry.target.classList.contains('about-photo') && aboutPin) {
-            aboutPin.classList.add('is-visible');
-          }
           obs.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.02, rootMargin: '0px 0px -10px 0px' }
+    { threshold: 0, rootMargin: '0px 0px -12% 0px' }
   );
 
   revealTargets.forEach((el) => observer.observe(el));
-} else {
-  revealTargets.forEach((el) => el.classList.add('is-visible'));
-  if (aboutPin) aboutPin.classList.add('is-visible');
 }
 
 // Auto-update year everywhere marked with .auto-year; roll navbar pill from 2022 like an odometer
